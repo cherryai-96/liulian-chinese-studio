@@ -60,11 +60,12 @@ export function YouTubeSyncedPlayer({
         }
       }
 
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
       playerRef.current = new window.YT.Player(containerId, {
         videoId: youtubeId,
         playerVars: {
           autoplay: 0,
-          controls: 1,
+          controls: isMobile ? 0 : 1,
           rel: 0,
           modestbranding: 1,
           cc_load_policy: 0,
@@ -77,6 +78,14 @@ export function YouTubeSyncedPlayer({
         events: {
           onReady: () => {
             if (!isMounted) return;
+            // Enforce inline attributes on the generated YouTube iframe for iOS Safari / WebKit
+            const iframeEl = playerRef.current?.getIframe?.();
+            if (iframeEl) {
+              iframeEl.removeAttribute('allowfullscreen');
+              iframeEl.setAttribute('playsinline', '1');
+              iframeEl.setAttribute('webkit-playsinline', '1');
+              iframeEl.setAttribute('allow', 'autoplay; encrypted-media');
+            }
             pollRef.current = setInterval(() => {
               if (
                 playerRef.current &&
