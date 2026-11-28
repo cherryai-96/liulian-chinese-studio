@@ -420,6 +420,8 @@ export default function VideoLearningDetailPage() {
                     onPlayStateChange={setIsPlaying}
                     pauseTrigger={ytPauseTrigger}
                     playTrigger={ytPlayTrigger}
+                    isPlaying={isPlaying}
+                    onTogglePlay={handleTogglePlay}
                   />
                 ) : (
                   <video
@@ -448,15 +450,15 @@ export default function VideoLearningDetailPage() {
                 )}
               </div>
 
-              {/* Player Custom Control Bar */}
-              <div className="px-4 py-2.5 bg-zinc-900/95 text-white flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
-                <div className="flex items-center gap-2.5">
+              {/* Player Custom Control Bar (Single compact scrollable row on mobile) */}
+              <div className="px-3 py-2 sm:px-4 sm:py-2.5 bg-zinc-900/95 text-white flex items-center justify-between gap-2 border-t border-white/10 overflow-x-auto">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={handleTogglePlay}
-                    className="p-2 rounded-xl bg-durian-600 hover:bg-durian-500 text-white transition"
+                    className="p-1.5 sm:p-2 rounded-xl bg-durian-600 hover:bg-durian-500 text-white transition"
                     aria-label={isPlaying ? 'Pause' : 'Play'}
                   >
-                    {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
+                    {isPlaying ? <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white" />}
                   </button>
 
                   <button
@@ -466,20 +468,20 @@ export default function VideoLearningDetailPage() {
                         setIsMuted(!isMuted);
                       }
                     }}
-                    className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"
+                    className="p-1.5 sm:p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"
                     aria-label="Mute"
                   >
-                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                    {isMuted ? <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                   </button>
 
-                  <span className="text-xs font-mono text-zinc-300">
+                  <span className="text-[11px] sm:text-xs font-mono text-zinc-300 whitespace-nowrap">
                     {formatTimeMMSS(currentTime)} / {lesson.durationLabel}
                   </span>
                 </div>
 
                 {/* Playback Speed (0.5x - 2.0x) & Behavior Switches */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="px-2 py-1 rounded-lg bg-white/10 text-musang-300 text-[11px] font-bold">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="px-2 py-0.5 rounded-lg bg-white/10 text-musang-300 text-[10px] sm:text-[11px] font-bold whitespace-nowrap">
                     #{activeLine.index}/{lesson.subtitles.length}
                   </span>
 
@@ -487,7 +489,7 @@ export default function VideoLearningDetailPage() {
                     value={playbackSpeed}
                     onChange={(e) => handleSpeedChange(parseFloat(e.target.value))}
                     aria-label="Playback speed"
-                    className="px-2 py-1 rounded-lg bg-white/10 text-xs font-bold text-musang-300 border border-white/15"
+                    className="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg bg-white/10 text-[11px] sm:text-xs font-bold text-musang-300 border border-white/15"
                   >
                     {PLAYBACK_SPEEDS.map((spd) => (
                       <option key={spd} value={spd} className="text-zinc-900">
@@ -498,55 +500,46 @@ export default function VideoLearningDetailPage() {
 
                   <button
                     onClick={() => setShowTranslation(!showTranslation)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                    className={`px-2 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-bold border whitespace-nowrap transition ${
                       showTranslation
                         ? 'bg-emerald-500 text-white border-emerald-400'
                         : 'bg-white/10 text-zinc-300 border-white/15'
                     }`}
-                    title="Bật hoặc tắt phần dịch nghĩa Tiếng Việt ở phụ đề dưới video và cột phải"
                   >
                     {showTranslation
                       ? uiLang === 'vi'
-                        ? 'Dịch Việt: BẬT'
-                        : 'Translation: ON'
+                        ? 'Dịch: BẬT'
+                        : 'Trans: ON'
                       : uiLang === 'vi'
-                      ? 'Dịch Việt: TẮT'
-                      : 'Translation: OFF'}
+                      ? 'Dịch: TẮT'
+                      : 'Trans: OFF'}
                   </button>
 
                   <button
                     onClick={() => setMaskBurnedSubtitles(!maskBurnedSubtitles)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                    className={`px-2 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-bold border whitespace-nowrap transition ${
                       maskBurnedSubtitles
                         ? 'bg-musang-400 text-durian-950 border-musang-400'
                         : 'bg-white/10 text-zinc-300 border-white/15'
                     }`}
-                    title="Che phụ đề dính cứng trên hình video gốc"
                   >
-                    {maskBurnedSubtitles
-                      ? uiLang === 'vi'
-                        ? 'Đang che sub hình'
-                        : 'Masked'
-                      : uiLang === 'vi'
-                      ? 'Che sub hình'
-                      : 'Mask Sub'}
+                    {maskBurnedSubtitles ? 'Đang che sub' : 'Che sub'}
                   </button>
 
                   <button
                     onClick={() => setPauseAfterEachLine(!pauseAfterEachLine)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                    className={`px-2 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-bold border whitespace-nowrap transition ${
                       pauseAfterEachLine
                         ? 'bg-musang-400 text-durian-950 border-musang-400'
                         : 'bg-white/10 text-zinc-300 border-white/15'
                     }`}
-                    title="Tự động tạm dừng video sau mỗi câu để bạn đọc nhại Shadowing"
                   >
-                    {uiLang === 'vi' ? 'Dừng sau mỗi câu' : 'Pause each line'}
+                    {uiLang === 'vi' ? 'Dừng câu' : 'Pause line'}
                   </button>
 
                   <button
                     onClick={() => setShowFlashcardDeck(!showFlashcardDeck)}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
+                    className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
                       showFlashcardDeck
                         ? 'bg-durian-500 text-white border-durian-400'
                         : 'bg-white/10 text-zinc-300 border-white/15'
@@ -558,34 +551,34 @@ export default function VideoLearningDetailPage() {
                 </div>
               </div>
 
-              {/* LIVE SEGMENTED CAPTION BAR BELOW VIDEO (Word-Segmented Pinyin above Hanzi + Click Dictionary) */}
-              <div className="p-4 sm:p-5 bg-gradient-to-b from-durian-950 to-zinc-950 text-white border-t border-durian-800/50 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-musang-400 flex items-center gap-1.5">
-                    <span>{activeLine.speakerName}</span>
-                    <span>•</span>
-                    <span>
+              {/* LIVE SEGMENTED CAPTION BAR BELOW VIDEO (Compact on Mobile, Spacious on Desktop) */}
+              <div className="px-3 py-2 sm:p-4 bg-gradient-to-b from-durian-950 to-zinc-950 text-white border-t border-durian-800/50 space-y-1.5 sm:space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-musang-400 truncate">
+                    {activeLine.speakerName}
+                    <span className="hidden sm:inline">
+                      {' • '}
                       {uiLang === 'vi'
                         ? 'Bấm vào bất kỳ từ nào để tra từ điển HSK & lưu từ vựng'
                         : 'Click any word token for instant HSK dictionary lookup'}
                     </span>
                   </span>
 
-                  {/* Quick Subtitle Toggle Pills: Subtitles | Pinyin | Translation | 简/繁 */}
-                  <div className="flex items-center gap-1.5">
+                  {/* Quick Subtitle Toggle Pills */}
+                  <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => setShowSubtitles(!showSubtitles)}
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                      className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold ${
                         showSubtitles
                           ? 'bg-durian-600 text-white'
                           : 'bg-white/10 text-zinc-400'
                       }`}
                     >
-                      {uiLang === 'vi' ? 'Chữ Hán' : 'Subtitles'}
+                      {uiLang === 'vi' ? 'Chữ' : 'Sub'}
                     </button>
                     <button
                       onClick={() => setShowPinyin(!showPinyin)}
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                      className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold ${
                         showPinyin
                           ? 'bg-durian-600 text-white'
                           : 'bg-white/10 text-zinc-400'
@@ -594,32 +587,22 @@ export default function VideoLearningDetailPage() {
                       Pinyin
                     </button>
                     <button
-                      onClick={() => setShowTranslation(!showTranslation)}
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                        showTranslation
-                          ? 'bg-durian-600 text-white'
-                          : 'bg-white/10 text-zinc-400'
-                      }`}
-                    >
-                      {uiLang === 'vi' ? 'Nghĩa Việt' : 'Translation'}
-                    </button>
-                    <button
                       onClick={() =>
                         setScriptMode(
                           scriptMode === 'simplified' ? 'traditional' : 'simplified'
                         )
                       }
-                      className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-musang-400 text-durian-950"
+                      className="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold bg-musang-400 text-durian-950"
                     >
-                      {scriptMode === 'simplified' ? '简 → 繁' : '繁 → 简'}
+                      {scriptMode === 'simplified' ? '简→繁' : '繁→简'}
                     </button>
                   </div>
                 </div>
 
                 {/* Segmented Word Tokens with Ruby Pinyin & Word-by-Word Karaoke Highlight */}
                 {showSubtitles && (
-                  <div className="flex justify-center py-1">
-                    <div className="inline-flex flex-wrap items-end justify-center gap-x-3 gap-y-2 px-5 py-3 rounded-2xl bg-zinc-900/95 border border-durian-700/60 shadow-lg">
+                  <div className="flex justify-center">
+                    <div className="inline-flex flex-wrap items-end justify-center gap-x-1.5 gap-y-1 sm:gap-x-3 sm:gap-y-2 px-3 py-1.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl bg-zinc-900/95 border border-durian-700/60 shadow-lg">
                       {activeLine.tokens.map((tok, idx) => {
                         const isWordSaved = savedWords.some((w) => w.hanzi === tok.hanzi);
                         const isSelected = selectedWord?.hanzi === tok.hanzi;
@@ -636,7 +619,7 @@ export default function VideoLearningDetailPage() {
                           <button
                             key={`${tok.hanzi}-${idx}`}
                             onClick={() => handleWordClick(tok)}
-                            className={`group px-2.5 py-1 rounded-xl transition-all duration-150 text-center border ${
+                            className={`group px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-lg sm:rounded-xl transition-all duration-150 text-center border ${
                               isSelected
                                 ? 'bg-musang-400 text-durian-950 border-musang-300 scale-105'
                                 : isSpokenNow
@@ -650,7 +633,7 @@ export default function VideoLearningDetailPage() {
                           >
                             {showPinyin && (
                               <div
-                                className={`text-xs font-bold tracking-wide ${
+                                className={`text-[10px] sm:text-xs font-bold tracking-wide leading-tight ${
                                   isSelected
                                     ? 'text-durian-900'
                                     : isSpokenNow
@@ -661,7 +644,7 @@ export default function VideoLearningDetailPage() {
                                 {tok.pinyin}
                               </div>
                             )}
-                            <div className="text-xl sm:text-2xl font-extrabold font-chinese mt-0.5">
+                            <div className="text-base sm:text-2xl font-extrabold font-chinese leading-snug">
                               {scriptMode === 'simplified' ? tok.hanzi : tok.traditional}
                             </div>
                           </button>
@@ -673,7 +656,7 @@ export default function VideoLearningDetailPage() {
 
                 {/* Translation Line Underneath */}
                 {showTranslation && (
-                  <p className="text-center text-sm sm:text-base font-bold text-white/95">
+                  <p className="text-center text-xs sm:text-base font-bold text-white/95 leading-snug">
                     {uiLang === 'vi' ? activeLine.vi : activeLine.en}
                   </p>
                 )}

@@ -11,6 +11,8 @@ interface YouTubeSyncedPlayerProps {
   onPlayStateChange: (playing: boolean) => void;
   pauseTrigger: number;
   playTrigger?: number;
+  isPlaying?: boolean;
+  onTogglePlay?: () => void;
 }
 
 declare global {
@@ -29,7 +31,9 @@ export function YouTubeSyncedPlayer({
   onTimeUpdate,
   onPlayStateChange,
   pauseTrigger,
-  playTrigger = 0
+  playTrigger = 0,
+  isPlaying = false,
+  onTogglePlay
 }: YouTubeSyncedPlayerProps) {
   const containerId = `yt-player-${youtubeId}`;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -166,8 +170,25 @@ export function YouTubeSyncedPlayer({
   }, [playTrigger]);
 
   return (
-    <div className="w-full h-full aspect-video bg-black">
+    <div className="relative w-full h-full aspect-video bg-black">
       <div id={containerId} className="w-full h-full" />
+      {/* Mobile Inline Tap-to-Play/Pause Shield: prevents iOS Safari / WebView from hijacking tap into native fullscreen */}
+      {onTogglePlay && (
+        <button
+          type="button"
+          onClick={onTogglePlay}
+          aria-label={isPlaying ? 'Pause video' : 'Play video'}
+          className="lg:hidden absolute inset-0 z-10 flex items-center justify-center bg-transparent focus:outline-none"
+        >
+          {!isPlaying && (
+            <span className="w-14 h-14 rounded-full bg-durian-600/90 text-white flex items-center justify-center shadow-2xl border-2 border-musang-300">
+              <svg className="w-6 h-6 ml-0.5 fill-white" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          )}
+        </button>
+      )}
     </div>
   );
 }
