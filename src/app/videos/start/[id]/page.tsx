@@ -335,8 +335,8 @@ export default function VideoLearningDetailPage() {
             </div>
           </div>
 
-          {/* Learning Mode Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Learning Mode Tabs (Horizontal scroll on mobile) */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 w-full lg:w-auto">
             {(
               [
                 {
@@ -377,7 +377,7 @@ export default function VideoLearningDetailPage() {
                 <button
                   key={tab.id}
                   onClick={() => setModeTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap shrink-0 transition ${
                     active
                       ? 'bg-durian-600 text-white shadow-sm'
                       : 'bg-durian-50/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-durian-100'
@@ -933,7 +933,7 @@ export default function VideoLearningDetailPage() {
           </div>
 
           {/* RIGHT 4 COLUMNS: Interactive Transcript / Subtitle Sidebar with A-B Loop & Per-Line Score Badges */}
-          <aside className="lg:col-span-4 rounded-2xl bg-white dark:bg-zinc-900 border border-durian-200 dark:border-zinc-800 shadow-sm overflow-hidden sticky top-20 flex flex-col max-h-[calc(100vh-6rem)]">
+          <aside className="lg:col-span-4 rounded-2xl bg-white dark:bg-zinc-900 border border-durian-200 dark:border-zinc-800 shadow-sm overflow-hidden lg:sticky lg:top-20 flex flex-col max-h-[55vh] lg:max-h-[calc(100vh-6rem)]">
             {/* Transcript Header */}
             <div className="p-4 bg-durian-900 text-white space-y-3">
               <div className="flex items-center justify-between">

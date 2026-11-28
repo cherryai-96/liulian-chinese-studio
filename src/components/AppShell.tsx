@@ -21,7 +21,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Volume2,
-  X
+  X,
+  Menu
 } from 'lucide-react';
 import { DurianLogo } from './DurianLogo';
 import { SupabaseConfigModal } from './SupabaseConfigModal';
@@ -57,6 +58,7 @@ export function AppShell({ children, searchQuery = '', onSearchChange }: AppShel
   const [supabaseModalOpen, setSupabaseModalOpen] = useState(false);
   const [vocabDrawerOpen, setVocabDrawerOpen] = useState(false);
   const [coroAiOpen, setCoroAiOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [aiQuery, setAiQuery] = useState('');
   const [aiAnswer, setAiAnswer] = useState<string | null>(null);
 
@@ -131,11 +133,11 @@ export function AppShell({ children, searchQuery = '', onSearchChange }: AppShel
 
   return (
     <div className="min-h-screen flex bg-[#F8FAF2] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
-      {/* Left Collapsible Sidebar */}
+      {/* Left Collapsible Sidebar (Desktop & Tablet md+) */}
       <aside
-        className={`${
+        className={`hidden md:flex ${
           sidebarCollapsed ? 'w-20' : 'w-64'
-        } shrink-0 bg-white dark:bg-zinc-900 border-r border-durian-200/80 dark:border-zinc-800 flex flex-col justify-between transition-all duration-200 sticky top-0 h-screen z-30`}
+        } shrink-0 bg-white dark:bg-zinc-900 border-r border-durian-200/80 dark:border-zinc-800 flex-col justify-between transition-all duration-200 sticky top-0 h-screen z-30`}
       >
         <div>
           {/* Brand Logo Header */}
@@ -302,9 +304,26 @@ export function AppShell({ children, searchQuery = '', onSearchChange }: AppShel
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Global Header Bar */}
-        <header className="h-16 px-6 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border-b border-durian-200/80 dark:border-zinc-800 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="h-14 sm:h-16 px-3 sm:px-6 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-durian-200/80 dark:border-zinc-800 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-20">
+          {/* Mobile Hamburger + Compact Brand */}
+          <div className="flex items-center gap-2 md:hidden shrink-0">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="p-2 rounded-xl bg-durian-50 dark:bg-zinc-800 border border-durian-200 dark:border-zinc-700 text-durian-800 dark:text-zinc-200"
+              aria-label="Open mobile menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <Link href="/videos" className="flex items-center gap-1.5">
+              <DurianLogo size={32} />
+              <span className="font-black text-sm tracking-wider text-durian-900 dark:text-durian-200">
+                LIULIAN
+              </span>
+            </Link>
+          </div>
+
           {/* Global Search Input */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative flex-1 max-w-md hidden sm:block">
             <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -329,7 +348,7 @@ export function AppShell({ children, searchQuery = '', onSearchChange }: AppShel
           </div>
 
           {/* Right Header Controls */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Simplified / Traditional Live Switcher */}
             <div className="inline-flex rounded-xl p-0.5 bg-durian-100 dark:bg-zinc-800 border border-durian-200 dark:border-zinc-700">
               <button
@@ -410,8 +429,114 @@ export function AppShell({ children, searchQuery = '', onSearchChange }: AppShel
         </header>
 
         {/* Page Body */}
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pb-20 md:pb-0">{children}</main>
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-t border-durian-200 dark:border-zinc-800 px-2 py-1.5 flex items-center justify-around">
+        {[
+          { href: '/videos/dashboard', icon: Home, label: 'Tổng quan' },
+          { href: '/videos', icon: Video, label: 'Kho Video' },
+          { href: '/videos/speaking', icon: Mic2, label: 'Luyện nói' },
+          { href: '/videos/coaching', icon: Bot, label: 'AI Coach' },
+          { href: '/videos/vocabulary', icon: BookMarked, label: 'Từ vựng' }
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const active = pathname === tab.href;
+          return (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold transition ${
+                active
+                  ? 'text-durian-700 dark:text-musang-400 bg-durian-50 dark:bg-zinc-800'
+                  : 'text-zinc-500 dark:text-zinc-400'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{tab.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* Mobile Slide-Out Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden flex bg-black/50 backdrop-blur-sm">
+          <div className="w-72 max-w-[85vw] bg-white dark:bg-zinc-900 h-full shadow-2xl flex flex-col justify-between p-4 overflow-y-auto">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-durian-100 dark:border-zinc-800 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <DurianLogo size={42} />
+                  <div>
+                    <div className="font-black text-base text-durian-900 dark:text-durian-200">
+                      LIULIAN
+                    </div>
+                    <div className="text-[11px] text-zinc-500">Durian Chinese Studio</div>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-1.5 rounded-lg hover:bg-durian-50 dark:hover:bg-zinc-800"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="space-y-1">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+                        active
+                          ? 'bg-durian-600 text-white'
+                          : 'text-zinc-700 dark:text-zinc-300 hover:bg-durian-50 dark:hover:bg-zinc-800'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{uiLang === 'vi' ? item.labelVi : item.labelEn}</span>
+                    </Link>
+                  );
+                })}
+                <Link
+                  href="/videos/vocabulary"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+                    pathname === '/videos/vocabulary'
+                      ? 'bg-durian-600 text-white'
+                      : 'text-zinc-700 dark:text-zinc-300 hover:bg-durian-50 dark:hover:bg-zinc-800'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <BookMarked className="w-4 h-4" />
+                    {uiLang === 'vi' ? 'Sổ Từ Vựng HSK' : 'Vocabulary'}
+                  </span>
+                  <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-musang-200 text-durian-950">
+                    {savedWords.length}
+                  </span>
+                </Link>
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setCoroAiOpen(true);
+              }}
+              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-durian-50 dark:bg-zinc-800 text-xs font-bold text-durian-800 dark:text-durian-200 border border-durian-200 dark:border-zinc-700"
+            >
+              <Sparkles className="w-4 h-4 text-musang-500" />
+              <span>{uiLang === 'vi' ? 'Tra nhanh LIULIAN AI' : 'Quick lookup LIULIAN AI'}</span>
+            </button>
+          </div>
+          <div className="flex-1" onClick={() => setMobileMenuOpen(false)} />
+        </div>
+      )}
 
       {/* Saved Vocabulary Drawer */}
       {vocabDrawerOpen && (
