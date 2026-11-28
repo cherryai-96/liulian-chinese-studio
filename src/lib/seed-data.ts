@@ -22,43 +22,206 @@ export const VIDEO_CATEGORIES = [
 export const PLAYLISTS_DATA = [
   {
     id: 'pl-tadpole-stories',
-    titleVi: 'Truyện Cổ Tích & Hoạt Hình Trung Hoa (HSK 1-2)',
-    titleEn: 'Classic Chinese Animated Tales (HSK 1-2)',
-    descriptionVi: 'Học phát âm chuẩn Bắc Kinh qua các bộ phim hoạt hình kinh điển: Nòng Nọc Tìm Mẹ, Tiểu Hòa Thượng.',
-    descriptionEn: 'Master standard Mandarin pronunciation with classic animated stories.',
+    titleVi: 'Truyện Cổ Tích & Thành Ngữ Trung Hoa (HSK 1-2)',
+    titleEn: 'Classic Chinese Stories & Idioms (HSK 1-2)',
+    descriptionVi: 'Học phát âm chuẩn qua các câu chuyện kinh điển: Khắc Chu Cầu Kiếm (刻舟求剑), Nòng Nọc Tìm Mẹ (小蝌蚪找妈妈).',
+    descriptionEn: 'Master standard Mandarin pronunciation with classic stories: Carving a Boat, Little Tadpoles.',
     learners: '114.3K',
     videosCount: 38,
     tag: 'Film & anime',
     hskBadge: 'HSK 1-2',
-    thumbnail: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'
+    thumbnail: 'https://i.ytimg.com/vi/7fV7EER3mdY/hqdefault.jpg'
   },
   {
     id: 'pl-city-podcast',
-    titleVi: 'Podcast Đời Sống Thành Thị Trung Quốc (HSK 3-4)',
-    titleEn: 'Modern Urban Life Mandarin Podcasts (HSK 3-4)',
-    descriptionVi: 'Luyện nghe và Shadowing giọng tự nhiên của giới trẻ tại Thượng Hải, Bắc Kinh, Thâm Quyến.',
-    descriptionEn: 'Natural conversational Mandarin podcasts about living and working in big cities.',
+    titleVi: 'Podcast Đời Sống & Văn Hóa Trung Quốc (HSK 3-4)',
+    titleEn: 'Daily Life & Culture Mandarin Podcasts (HSK 3-4)',
+    descriptionVi: 'Luyện nghe và Shadowing giọng tự nhiên: Vì sao người Trung thích uống nước nóng, Sống xanh có khó không.',
+    descriptionEn: 'Natural conversational Mandarin podcasts about daily habits and Chinese culture.',
     learners: '89.7K',
     videosCount: 56,
     tag: 'Podcast',
     hskBadge: 'HSK 3-4',
-    thumbnail: 'https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?auto=format&fit=crop&w=800&q=80'
+    thumbnail: 'https://i.ytimg.com/vi/hBPECevVz-k/hqdefault.jpg'
   },
   {
     id: 'pl-business-ai',
-    titleVi: 'Tiếng Trung Thương Mại & Công Nghệ AI (HSK 5-6)',
-    titleEn: 'Business Mandarin & AI Tech Interviews (HSK 5-6)',
-    descriptionVi: 'Đàm phán thương mại, thương mại điện tử xuyên biên giới và xu hướng công nghệ.',
-    descriptionEn: 'Advanced business negotiations, e-commerce, and AI industry discussions.',
+    titleVi: 'Tân Tứ Đại Phát Minh & Công Nghệ AI (HSK 5-6)',
+    titleEn: 'China New 4 Inventions & AI Tech (HSK 5-6)',
+    descriptionVi: 'Tàu cao tốc, thanh toán di động, thương mại điện tử và trí tuệ nhân tạo tại Trung Quốc hiện đại.',
+    descriptionEn: 'High-speed rail, mobile payments, e-commerce, and AI in modern China.',
     learners: '46.2K',
     videosCount: 29,
-    tag: 'Business',
+    tag: 'AI',
     hskBadge: 'HSK 5-6',
-    thumbnail: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80'
+    thumbnail: 'https://i.ytimg.com/vi/-zp8Hi-xONI/hqdefault.jpg'
   }
 ];
 
 export const INITIAL_VIDEOS: VideoLesson[] = [
+  {
+    id: 'ke-zhou-qiu-jian-hsk1',
+    titleZh: 'HSK 1–2｜刻舟求剑｜成语故事学中文',
+    titleTraditional: 'HSK 1–2｜刻舟求劍｜成語故事學中文',
+    titlePinyin: 'Kè zhōu qiú jiàn | Chéngyǔ gùshi xué Zhōngwén',
+    titleVi: 'HSK 1–2 | Khắc Chu Cầu Kiếm (Đánh Dấu Thuyền Tìm Kiếm) | Truyện Thành Ngữ',
+    titleEn: 'HSK 1–2 | Carving a Boat to Find a Sword | Learn Chinese Through Stories',
+    descriptionVi: 'Câu chuyện thành ngữ kinh điển trên Corodomo giúp luyện phát âm HSK 1-2, từ vựng diễn tả hành động và tư duy linh hoạt.',
+    descriptionEn: 'Classic Chinese idiom story for HSK 1-2 learners with slow, clear Mandarin and full Pinyin.',
+    youtubeId: 'E-kEJVVti8s',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    thumbnailUrl: 'https://i.ytimg.com/vi/E-kEJVVti8s/hqdefault.jpg',
+    durationSeconds: 498,
+    durationLabel: '08:18',
+    hskLevel: 'HSK1',
+    hskBadge: 'HSK 1-2',
+    category: 'Film & anime',
+    tabSection: 'library',
+    learnersCount: '54.8K',
+    commentsCount: 112,
+    uploader: 'MandarinBean Story',
+    createdAgo: '3h ago',
+    tags: ['Beginner', 'Film & anime', 'Story', 'HSK1', 'HSK2'],
+    subtitles: [
+      {
+        id: 'kz-1',
+        index: 1,
+        startTime: 0,
+        endTime: 4.5,
+        speaker: 'Narrator',
+        speakerName: 'Người dẫn truyện (旁白)',
+        hanzi: '突然，剑掉进水里了。',
+        traditional: '突然，劍掉進水裏了。',
+        pinyin: 'Tūrán, jiàn diào jìn shuǐ lǐ le.',
+        vi: 'Đột nhiên, thanh kiếm rơi xuống nước.',
+        en: 'Suddenly, the sword fell into the water.',
+        clozeTarget: '突然',
+        referencePitch: generateReferencePitchFromTones([1, 2, 4, 4, 4, 3, 3, 5], 6),
+        tokens: [
+          { hanzi: '突然', traditional: '突然', pinyin: 'tū rán', tones: [1, 2], hsk: 'HSK3', vi: 'đột nhiên', en: 'suddenly' },
+          { hanzi: '剑', traditional: '劍', pinyin: 'jiàn', tones: [4], hsk: 'HSK4', vi: 'thanh kiếm', en: 'sword' },
+          { hanzi: '掉进', traditional: '掉進', pinyin: 'diào jìn', tones: [4, 4], hsk: 'HSK3', vi: 'rơi vào', en: 'fell into' },
+          { hanzi: '水里了', traditional: '水裏了', pinyin: 'shuǐ lǐ le', tones: [3, 3, 5], hsk: 'HSK1', vi: 'trong nước rồi', en: 'the water' }
+        ]
+      },
+      {
+        id: 'kz-2',
+        index: 2,
+        startTime: 4.5,
+        endTime: 9.0,
+        speaker: 'Narrator',
+        speakerName: 'Người dẫn truyện (旁白)',
+        hanzi: '他很着急，不知道该怎么办。',
+        traditional: '他很着急，不知道該怎麼辦。',
+        pinyin: 'Tā hěn zháojí, bù zhīdào gāi zěnme bàn.',
+        vi: 'Anh ta rất lo lắng, không biết phải làm gì.',
+        en: 'He was very anxious and did not know what to do.',
+        clozeTarget: '怎么办',
+        referencePitch: generateReferencePitchFromTones([1, 3, 2, 2, 4, 1, 4, 1, 3, 5, 4], 6),
+        tokens: [
+          { hanzi: '他', traditional: '他', pinyin: 'tā', tones: [1], hsk: 'HSK1', vi: 'anh ta', en: 'he' },
+          { hanzi: '很着急', traditional: '很着急', pinyin: 'hěn zháo jí', tones: [3, 2, 2], hsk: 'HSK3', vi: 'rất lo lắng / sốt ruột', en: 'very anxious' },
+          { hanzi: '不', traditional: '不', pinyin: 'bù', tones: [4], hsk: 'HSK1', vi: 'không', en: 'not' },
+          { hanzi: '知道', traditional: '知道', pinyin: 'zhī dào', tones: [1, 4], hsk: 'HSK2', vi: 'biết', en: 'know' },
+          { hanzi: '该', traditional: '該', pinyin: 'gāi', tones: [1], hsk: 'HSK3', vi: 'nên / phải', en: 'should' },
+          { hanzi: '怎么办', traditional: '怎麼辦', pinyin: 'zěn me bàn', tones: [3, 5, 4], hsk: 'HSK2', vi: 'làm thế nào', en: 'what to do' }
+        ]
+      },
+      {
+        id: 'kz-3',
+        index: 3,
+        startTime: 9.0,
+        endTime: 14.5,
+        speaker: 'Narrator',
+        speakerName: 'Người dẫn truyện (旁白)',
+        hanzi: '他拿出刀子，在船上刻了一个记号。',
+        traditional: '他拿出刀子，在船上刻了一個記號。',
+        pinyin: 'Tā náchū dāozi, zài chuán shàng kè le yí gè jìhao.',
+        vi: 'Anh ta lấy ra con dao, khắc một dấu trên thuyền.',
+        en: 'He took out a knife and carved a mark on the boat.',
+        clozeTarget: '记号',
+        referencePitch: generateReferencePitchFromTones([1, 2, 1, 1, 5, 4, 2, 4, 4, 5, 2, 4, 4, 4], 5),
+        tokens: [
+          { hanzi: '他拿出', traditional: '他拿出', pinyin: 'tā ná chū', tones: [1, 2, 1], hsk: 'HSK2', vi: 'anh ta lấy ra', en: 'he took out' },
+          { hanzi: '刀子', traditional: '刀子', pinyin: 'dāo zi', tones: [1, 5], hsk: 'HSK3', vi: 'con dao', en: 'knife' },
+          { hanzi: '在船上', traditional: '在船上', pinyin: 'zài chuán shàng', tones: [4, 2, 4], hsk: 'HSK2', vi: 'ở trên thuyền', en: 'on the boat' },
+          { hanzi: '刻了', traditional: '刻了', pinyin: 'kè le', tones: [4, 5], hsk: 'HSK4', vi: 'đã khắc', en: 'carved' },
+          { hanzi: '一个记号', traditional: '一個記號', pinyin: 'yí gè jì hao', tones: [2, 4, 4, 4], hsk: 'HSK4', vi: 'một ký hiệu / dấu', en: 'a mark' }
+        ]
+      }
+    ],
+    vocabulary: [
+      {
+        id: 'kz-v1',
+        hanzi: '着急',
+        traditional: '着急',
+        pinyin: 'zháo jí',
+        tones: [2, 2],
+        hsk: 'HSK3',
+        pos: 'Tính từ / Động từ',
+        vi: 'Lo lắng, sốt ruột',
+        en: 'Anxious, worried',
+        usageNoteVi: 'Phủ định: 别着急 (Đừng vội / Đừng lo).',
+        usageNoteEn: 'Common phrase: 别着急 (Don’t worry).',
+        exampleZh: '你别着急，我们慢慢找。',
+        examplePinyin: 'Nǐ bié zháojí, wǒmen mànmàn zhǎo.',
+        exampleVi: 'Bạn đừng lo lắng, chúng ta từ từ tìm.',
+        exampleEn: 'Don’t worry, we will look slowly.'
+      }
+    ],
+    quiz: [
+      {
+        id: 'kz-q1',
+        questionIndex: 1,
+        timestampSec: 4.5,
+        promptZh: '剑掉进水里后，他怎么做了？',
+        promptPinyin: 'Jiàn diào jìn shuǐ lǐ hòu, tā zěnme zuò le?',
+        questionVi: 'Sau khi kiếm rơi xuống nước, anh ta đã làm gì?',
+        questionEn: 'What did he do after the sword fell into the water?',
+        options: [
+          { label: 'A', zh: '在船上刻了一个记号', pinyin: 'Zài chuán shàng kè le yí gè jìhao', vi: 'Khắc một dấu trên thuyền', en: 'Carved a mark on the boat' },
+          { label: 'B', zh: '立刻跳进水里', pinyin: 'Lìkè tiào jìn shuǐ lǐ', vi: 'Lập tức nhảy xuống nước', en: 'Jumped into the water immediately' }
+        ],
+        correctIndex: 0,
+        explanationVi: 'Câu 3: “他拿出刀子，在船上刻了一个记号。”',
+        explanationEn: 'Line 3 states he carved a mark on the boat.'
+      }
+    ],
+    mindmap: {
+      id: 'kz-root',
+      labelZh: '刻舟求剑',
+      labelPinyin: 'Kè zhōu qiú jiàn',
+      labelVi: 'Khắc Chu Cầu Kiếm',
+      color: '#7D9B3A',
+      children: [
+        { id: 'kz-n1', labelZh: '剑掉进水里', labelPinyin: 'Jiàn diào jìn shuǐ lǐ', labelVi: 'Kiếm rơi xuống nước', color: '#F59E0B' },
+        { id: 'kz-n2', labelZh: '在船上刻记号', labelPinyin: 'Zài chuán shàng kè jìhao', labelVi: 'Khắc dấu trên thuyền', color: '#10B981' }
+      ]
+    },
+    studyGuide: {
+      summaryVi: 'Câu chuyện thành ngữ 刻舟求剑 phê phán sự cứng nhắc, không chịu thay đổi theo hoàn cảnh.',
+      summaryEn: 'Classic idiom story illustrating the importance of adapting to changing circumstances.',
+      segments: [
+        { timeRange: '00:00 - 00:09', titleZh: '剑掉进水里', titleVi: 'Kiếm rơi xuống nước', keyTakeawayVi: 'Cách dùng phó từ 突然 và cấu trúc 不知道该怎么办.' }
+      ],
+      sentencePatterns: [
+        {
+          patternZh: '不知道 + 该 + 怎么办',
+          pinyin: 'bù zhīdào gāi zěnme bàn',
+          level: 'HSK2',
+          explanationVi: 'Không biết nên làm thế nào / phải làm sao bây giờ.',
+          explanationEn: 'Do not know what to do.',
+          exampleZh: '他很着急，不知道该怎么办。',
+          exampleVi: 'Anh ta rất lo lắng, không biết phải làm gì.'
+        }
+      ],
+      usefulPhrases: [
+        { phraseZh: '怎么办', pinyin: 'zěnme bàn', meaningVi: 'làm sao bây giờ', meaningEn: 'what to do', register: 'Thông dụng' }
+      ],
+      practiceIdeasVi: ['Luyện Shadowing câu số 2 với chữ 怎么办 (zěnme bàn).'],
+      practiceIdeasEn: ['Shadow line 2 focusing on the tone transition of 怎么办.']
+    }
+  },
   {
     id: 'cmuwt83s12bsioh6lghbyq4ym',
     titleZh: 'HSK 1–2｜小蝌蚪找妈妈｜经典故事学中文',
@@ -68,11 +231,11 @@ export const INITIAL_VIDEOS: VideoLesson[] = [
     titleEn: 'HSK 1–2 | Little Tadpoles Looking for Their Mother | Learn Chinese Through Stories',
     descriptionVi: 'Câu chuyện kinh điển giúp luyện phát âm thanh điệu HSK 1-2, từ vựng miêu tả ngoại hình và mẫu câu hội thoại hỏi thăm tự nhiên.',
     descriptionEn: 'Classic Chinese story for mastering HSK 1-2 tones, appearance descriptions, and polite inquiry dialogues.',
-    youtubeId: 'CW22_23isHc',
+    youtubeId: '7fV7EER3mdY',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
-    durationSeconds: 215,
-    durationLabel: '03:35',
+    thumbnailUrl: 'https://i.ytimg.com/vi/7fV7EER3mdY/hqdefault.jpg',
+    durationSeconds: 902,
+    durationLabel: '15:02',
     hskLevel: 'HSK1',
     hskBadge: 'HSK 1-2',
     category: 'Film & anime',
@@ -481,11 +644,11 @@ export const INITIAL_VIDEOS: VideoLesson[] = [
     titleEn: 'HSK 3–4 | Living Alone in a Big City | Mandarin Podcast Shadowing',
     descriptionVi: 'Podcast tâm sự chân thực về nhịp sống, áp lực công việc và niềm vui tự do khi sống một mình tại Thượng Hải. Cực chuẩn để luyện ngữ điệu tự nhiên.',
     descriptionEn: 'Authentic Mandarin podcast discussing work pressure, freedom, and daily life living alone in Shanghai.',
-    youtubeId: '5qap5aO4i9A',
+    youtubeId: 'fP2WVeMxRJE',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?auto=format&fit=crop&w=900&q=80',
-    durationSeconds: 299,
-    durationLabel: '04:59',
+    thumbnailUrl: 'https://i.ytimg.com/vi/fP2WVeMxRJE/hqdefault.jpg',
+    durationSeconds: 1075,
+    durationLabel: '17:55',
     hskLevel: 'HSK3',
     hskBadge: 'HSK 3-4',
     category: 'Podcast',
@@ -717,10 +880,11 @@ export const INITIAL_VIDEOS: VideoLesson[] = [
     titleEn: 'HSK 2–3 | Buying Musang King Durian at the Fruit Market | Bargaining Dialogue',
     descriptionVi: 'Bài học đặc biệt mang dấu ấn Liulián 榴莲: Học cách chọn sầu riêng ngon, hỏi giá, mặc cả và khen hương vị bằng tiếng Trung thực tế.',
     descriptionEn: 'Signature Liulián lesson: How to pick ripe durians, ask prices, bargain, and describe flavors in Mandarin.',
+    youtubeId: 'hBPECevVz-k',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=900&q=80',
-    durationSeconds: 185,
-    durationLabel: '03:05',
+    thumbnailUrl: 'https://i.ytimg.com/vi/hBPECevVz-k/hqdefault.jpg',
+    durationSeconds: 1203,
+    durationLabel: '20:03',
     hskLevel: 'HSK2',
     hskBadge: 'HSK 2-3',
     category: 'Culture',
@@ -877,10 +1041,11 @@ export const INITIAL_VIDEOS: VideoLesson[] = [
     titleEn: 'HSK 5–6 | How Artificial Intelligence Transforms Future Language Learning',
     descriptionVi: 'Bài diễn thuyết công nghệ cấp độ HSK 5-6 giúp nâng cao từ vựng học thuật,AI, nhận diện giọng nói và phương pháp Shadowing cá nhân hóa.',
     descriptionEn: 'Advanced HSK 5-6 tech keynote on AI speech recognition and personalized language shadowing.',
+    youtubeId: '-zp8Hi-xONI',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=900&q=80',
-    durationSeconds: 260,
-    durationLabel: '04:20',
+    thumbnailUrl: 'https://i.ytimg.com/vi/-zp8Hi-xONI/hqdefault.jpg',
+    durationSeconds: 1383,
+    durationLabel: '23:03',
     hskLevel: 'HSK5',
     hskBadge: 'HSK 5-6',
     category: 'AI',
@@ -1004,10 +1169,11 @@ export const INITIAL_VIDEOS: VideoLesson[] = [
     titleEn: 'Order Iced Americano & Oat Latte in Mandarin in 60 Seconds',
     descriptionVi: 'Short clip thực hành gọi đồ uống, chọn mức đường/đá tại quán cà phê Trung Quốc.',
     descriptionEn: 'Quick short-form video on ordering coffee, ice levels, and sweetness in China.',
+    youtubeId: 'a7KaFnBGpz8',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',
-    durationSeconds: 58,
-    durationLabel: '00:58',
+    thumbnailUrl: 'https://i.ytimg.com/vi/a7KaFnBGpz8/hqdefault.jpg',
+    durationSeconds: 1364,
+    durationLabel: '22:44',
     hskLevel: 'HSK1',
     hskBadge: 'HSK 1-2',
     category: 'Beginner',

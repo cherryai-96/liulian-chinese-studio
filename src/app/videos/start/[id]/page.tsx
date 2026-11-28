@@ -603,45 +603,64 @@ export default function VideoLearningDetailPage() {
                   </div>
                 </div>
 
-                {/* Segmented Word Tokens with Ruby Pinyin */}
+                {/* Segmented Word Tokens with Ruby Pinyin & Word-by-Word Karaoke Highlight */}
                 {showSubtitles && (
-                  <div className="flex flex-wrap items-end justify-center gap-x-3 gap-y-2 py-2">
-                    {activeLine.tokens.map((tok, idx) => {
-                      const isWordSaved = savedWords.some((w) => w.hanzi === tok.hanzi);
-                      const isSelected = selectedWord?.hanzi === tok.hanzi;
-                      return (
-                        <button
-                          key={`${tok.hanzi}-${idx}`}
-                          onClick={() => handleWordClick(tok)}
-                          className={`group px-2.5 py-1.5 rounded-xl transition text-center border ${
-                            isSelected
-                              ? 'bg-musang-400 text-durian-950 border-musang-300 scale-105'
-                              : isWordSaved
-                              ? 'bg-durian-800/80 text-white border-musang-400/60'
-                              : 'bg-white/5 hover:bg-white/15 text-white border-white/10'
-                          }`}
-                        >
-                          {showPinyin && (
-                            <div
-                              className={`text-xs font-bold tracking-wide ${
-                                isSelected ? 'text-durian-900' : 'text-musang-300'
-                              }`}
-                            >
-                              {tok.pinyin}
+                  <div className="flex justify-center py-1">
+                    <div className="inline-flex flex-wrap items-end justify-center gap-x-3 gap-y-2 px-5 py-3 rounded-2xl bg-zinc-900/95 border border-durian-700/60 shadow-lg">
+                      {activeLine.tokens.map((tok, idx) => {
+                        const isWordSaved = savedWords.some((w) => w.hanzi === tok.hanzi);
+                        const isSelected = selectedWord?.hanzi === tok.hanzi;
+                        const lineDur = Math.max(0.5, activeLine.endTime - activeLine.startTime);
+                        const lineProgress = Math.max(
+                          0,
+                          Math.min(0.999, (currentTime - activeLine.startTime) / lineDur)
+                        );
+                        const activeTokenIdx = Math.floor(lineProgress * activeLine.tokens.length);
+                        const isSpokenNow = isPlaying && idx === activeTokenIdx;
+                        const isSpokenPast = isPlaying && idx < activeTokenIdx;
+
+                        return (
+                          <button
+                            key={`${tok.hanzi}-${idx}`}
+                            onClick={() => handleWordClick(tok)}
+                            className={`group px-2.5 py-1 rounded-xl transition-all duration-150 text-center border ${
+                              isSelected
+                                ? 'bg-musang-400 text-durian-950 border-musang-300 scale-105'
+                                : isSpokenNow
+                                ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400 scale-105 shadow-sm'
+                                : isSpokenPast
+                                ? 'bg-durian-800/70 text-musang-200 border-durian-600/60'
+                                : isWordSaved
+                                ? 'bg-durian-800/80 text-white border-musang-400/60'
+                                : 'bg-white/5 hover:bg-white/15 text-white border-transparent'
+                            }`}
+                          >
+                            {showPinyin && (
+                              <div
+                                className={`text-xs font-bold tracking-wide ${
+                                  isSelected
+                                    ? 'text-durian-900'
+                                    : isSpokenNow
+                                    ? 'text-emerald-300'
+                                    : 'text-musang-300'
+                                }`}
+                              >
+                                {tok.pinyin}
+                              </div>
+                            )}
+                            <div className="text-xl sm:text-2xl font-extrabold font-chinese mt-0.5">
+                              {scriptMode === 'simplified' ? tok.hanzi : tok.traditional}
                             </div>
-                          )}
-                          <div className="text-xl sm:text-2xl font-extrabold font-chinese mt-0.5">
-                            {scriptMode === 'simplified' ? tok.hanzi : tok.traditional}
-                          </div>
-                        </button>
-                      );
-                    })}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
 
                 {/* Translation Line Underneath */}
                 {showTranslation && (
-                  <p className="text-center text-xs sm:text-sm font-medium text-durian-100/95">
+                  <p className="text-center text-sm sm:text-base font-bold text-white/95">
                     {uiLang === 'vi' ? activeLine.vi : activeLine.en}
                   </p>
                 )}
