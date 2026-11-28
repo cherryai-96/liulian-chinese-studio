@@ -1095,5 +1095,1918 @@
       "vi": "Hôm nay chúng tôi đã chọn bốn thứ gắn liền chặt chẽ nhất với cuộc sống hàng ngày của chúng ta.",
       "en": "Today we chose four that are most closely linked to our daily lives."
     }
+  ],
+  "c65G6O6WR98": [
+    {
+      "startTime": 0.26,
+      "endTime": 2.04,
+      "hanzi": "今天的故事",
+      "vi": "Câu chuyện hôm nay",
+      "en": "Today's story"
+    },
+    {
+      "startTime": 2.04,
+      "endTime": 4.5,
+      "hanzi": "东施孝平",
+      "vi": "Dong Shi hiếu thảo và bình an",
+      "en": "Dong Shi is filial and peaceful"
+    },
+    {
+      "startTime": 4.5,
+      "endTime": 10.08,
+      "hanzi": "在某个村子里住着两个女孩",
+      "vi": "Trong một làng nọ có hai cô gái sinh sống",
+      "en": "In a certain village lived two girls"
+    },
+    {
+      "startTime": 10.08,
+      "endTime": 13.34,
+      "hanzi": "一个叫西施",
+      "vi": "Một cô tên là Tây Thị",
+      "en": "One is called Xishi"
+    },
+    {
+      "startTime": 13.34,
+      "endTime": 16.02,
+      "hanzi": "一个叫东施",
+      "vi": "Một cô tên là Đông Thị",
+      "en": "One is called Dongshi"
+    },
+    {
+      "startTime": 16.02,
+      "endTime": 19.66,
+      "hanzi": "西施很漂亮",
+      "vi": "Tây Thị rất xinh đẹp",
+      "en": "Xishi is very beautiful"
+    },
+    {
+      "startTime": 19.66,
+      "endTime": 22.58,
+      "hanzi": "大家都喜欢她",
+      "vi": "Mọi người đều thích cô ấy",
+      "en": "Everyone likes her"
+    },
+    {
+      "startTime": 22.58,
+      "endTime": 25.5,
+      "hanzi": "有一天",
+      "vi": "Một ngày nọ",
+      "en": "One day"
+    },
+    {
+      "startTime": 25.5,
+      "endTime": 28.52,
+      "hanzi": "西施生病了",
+      "vi": "Tây Thị bị ốm",
+      "en": "Xishi fell ill"
+    },
+    {
+      "startTime": 28.52,
+      "endTime": 31.04,
+      "hanzi": "胸口很痛",
+      "vi": "Ngực cô ấy đau dữ dội",
+      "en": "Her chest hurts a lot"
+    },
+    {
+      "startTime": 31.04,
+      "endTime": 36.14,
+      "hanzi": "他皱着眉头走在路上",
+      "vi": "Cô ấy cau mày khi đi trên đường",
+      "en": "She walked on the road with a frown"
+    },
+    {
+      "startTime": 36.14,
+      "endTime": 39.38,
+      "hanzi": "村里的人看到",
+      "vi": "Người trong làng nhìn thấy",
+      "en": "The villagers saw"
+    },
+    {
+      "startTime": 39.38,
+      "endTime": 41.12,
+      "hanzi": "说",
+      "vi": "nói",
+      "en": "said"
+    },
+    {
+      "startTime": 41.12,
+      "endTime": 45.58,
+      "hanzi": "西式皱眉也很美",
+      "vi": "Cau mày của Tây Thị cũng rất đẹp",
+      "en": "Xishi's frown is also beautiful"
+    },
+    {
+      "startTime": 45.58,
+      "endTime": 49.06,
+      "hanzi": "东士听到了",
+      "vi": "Đông Thị nghe thấy",
+      "en": "Dongshi heard it"
+    },
+    {
+      "startTime": 49.06,
+      "endTime": 50.98,
+      "hanzi": "心想",
+      "vi": "nghĩ trong lòng",
+      "en": "thought to herself"
+    },
+    {
+      "startTime": 50.98,
+      "endTime": 54.7,
+      "hanzi": "皱眉会更美吗",
+      "vi": "Cau mày sẽ làm cô ấy đẹp hơn không?",
+      "en": "Would frowning make her more beautiful?"
+    },
+    {
+      "startTime": 54.7,
+      "endTime": 59.84,
+      "hanzi": "他也学着皱眉走在路上",
+      "vi": "Cô ấy cũng học cách cau mày khi đi trên đường",
+      "en": "She also tried frowning while walking on the road"
+    },
+    {
+      "startTime": 59.84,
+      "endTime": 64.64,
+      "hanzi": "大家看到他奇怪的样子",
+      "vi": "Mọi người thấy cô ấy trông kỳ lạ",
+      "en": "Everyone saw her strange appearance"
+    },
+    {
+      "startTime": 64.64,
+      "endTime": 68.1,
+      "hanzi": "都忍不住笑了",
+      "vi": "Mọi người không thể không cười",
+      "en": "Everyone couldn't help but laugh"
+    },
+    {
+      "startTime": 68.1,
+      "endTime": 72.1,
+      "hanzi": "东施害羞地跑回家",
+      "vi": "Đông Thị xấu hổ chạy về nhà",
+      "en": "Dongshi shyly ran back home"
+    },
+    {
+      "startTime": 72.1,
+      "endTime": 76.28,
+      "hanzi": "这个故事告诉我们",
+      "vi": "Câu chuyện này dạy chúng ta",
+      "en": "This story tells us"
+    },
+    {
+      "startTime": 76.28,
+      "endTime": 80.56,
+      "hanzi": "不要盲目模仿别人",
+      "vi": "Đừng sao chép người khác một cách mù quáng",
+      "en": "Do not blindly imitate others"
+    },
+    {
+      "startTime": 81.04,
+      "endTime": 82.82,
+      "hanzi": "要做自己",
+      "vi": "Hãy là chính mình",
+      "en": "Be yourself"
+    },
+    {
+      "startTime": 82.82,
+      "endTime": 88.92,
+      "hanzi": "让我们复习一下今天的重点单字",
+      "vi": "Hãy cùng ôn lại các từ vựng quan trọng hôm nay",
+      "en": "Let's review today's key vocabulary"
+    },
+    {
+      "startTime": 88.92,
+      "endTime": 91.68,
+      "hanzi": "村子",
+      "vi": "Làng",
+      "en": "Village"
+    },
+    {
+      "startTime": 91.68,
+      "endTime": 94.32,
+      "hanzi": "村子",
+      "vi": "Làng",
+      "en": "Village"
+    },
+    {
+      "startTime": 94.32,
+      "endTime": 97.48,
+      "hanzi": "女孩",
+      "vi": "Cô gái",
+      "en": "Girl"
+    },
+    {
+      "startTime": 97.48,
+      "endTime": 100.04,
+      "hanzi": "女孩",
+      "vi": "Cô gái",
+      "en": "Girl"
+    },
+    {
+      "startTime": 100.04,
+      "endTime": 103.04,
+      "hanzi": "漂亮",
+      "vi": "Đẹp",
+      "en": "Beautiful"
+    },
+    {
+      "startTime": 103.04,
+      "endTime": 116.88,
+      "hanzi": "漂亮喜欢喜欢生病",
+      "vi": "Đẹp, thích, thích ốm",
+      "en": "Beautiful, likes, likes being sick"
+    },
+    {
+      "startTime": 116.88,
+      "endTime": 119.88,
+      "hanzi": "生病",
+      "vi": "Ốm",
+      "en": "Sick"
+    },
+    {
+      "startTime": 119.88,
+      "endTime": 122.88,
+      "hanzi": "痛",
+      "vi": "Đau",
+      "en": "Pain"
+    },
+    {
+      "startTime": 122.88,
+      "endTime": 124.88,
+      "hanzi": "痛",
+      "vi": "Đau",
+      "en": "Pain"
+    },
+    {
+      "startTime": 124.88,
+      "endTime": 126.88,
+      "hanzi": "走",
+      "vi": "Đi",
+      "en": "Walk"
+    }
+  ],
+  "Sa_Sut7hUoQ": [
+    {
+      "startTime": 0,
+      "endTime": 4.6,
+      "hanzi": "今天的故事 文机起舞",
+      "vi": "Câu chuyện hôm nay: Văn Cơ nhảy múa",
+      "en": "Today's story: Wenji dances."
+    },
+    {
+      "startTime": 4.6,
+      "endTime": 12.84,
+      "hanzi": "晚上 祖替和刘坤坐在军营里聊天",
+      "vi": "Buổi tối, Tổ Thế và Lưu Khôn ngồi trong trại quân để trò chuyện.",
+      "en": "In the evening, Zu Tai and Liu Kun sat in the barracks chatting."
+    },
+    {
+      "startTime": 12.84,
+      "endTime": 19.44,
+      "hanzi": "他们说着梦想 也说着未来",
+      "vi": "Họ nói về ước mơ và cũng nói về tương lai.",
+      "en": "They talked about their dreams and also about the future."
+    },
+    {
+      "startTime": 19.44,
+      "endTime": 28.02,
+      "hanzi": "祖替说 我们要努力 让国家变强",
+      "vi": "Tổ Thế nói: Chúng ta phải cố gắng để làm cho đất nước mạnh mẽ hơn.",
+      "en": "Zu Tai said, \"We must work hard to make the country stronger.\""
+    },
+    {
+      "startTime": 28.02,
+      "endTime": 31.12,
+      "hanzi": "刘坤点头",
+      "vi": "Lưu Khôn gật đầu.",
+      "en": "Liu Kun nodded."
+    },
+    {
+      "startTime": 31.12,
+      "endTime": 32.5,
+      "hanzi": "对",
+      "vi": "Đúng.",
+      "en": "Right."
+    },
+    {
+      "startTime": 32.5,
+      "endTime": 35.68,
+      "hanzi": "我们要天天进步",
+      "vi": "Chúng ta phải tiến bộ mỗi ngày.",
+      "en": "We must improve every day."
+    },
+    {
+      "startTime": 35.68,
+      "endTime": 38.12,
+      "hanzi": "半夜",
+      "vi": "Nửa đêm.",
+      "en": "Midnight."
+    },
+    {
+      "startTime": 38.12,
+      "endTime": 42.3,
+      "hanzi": "他们听到远处传来鸡叫声",
+      "vi": "Họ nghe thấy tiếng gà gáy từ xa.",
+      "en": "They heard a rooster crowing from afar."
+    },
+    {
+      "startTime": 42.3,
+      "endTime": 47.12,
+      "hanzi": "声音在黑夜里特别清楚",
+      "vi": "Âm thanh trong đêm tối rất rõ ràng.",
+      "en": "The sound was especially clear in the dark night."
+    },
+    {
+      "startTime": 47.12,
+      "endTime": 50.32,
+      "hanzi": "主题一听",
+      "vi": "Khi Zhu Ti nghe",
+      "en": "When Zhu Ti heard."
+    },
+    {
+      "startTime": 50.32,
+      "endTime": 52.94,
+      "hanzi": "立刻坐起来",
+      "vi": "Ngay lập tức ngồi dậy.",
+      "en": "He immediately sat up."
+    },
+    {
+      "startTime": 54.04,
+      "endTime": 55.2,
+      "hanzi": "他说",
+      "vi": "Anh ấy nói.",
+      "en": "He said."
+    },
+    {
+      "startTime": 55.2,
+      "endTime": 58.18,
+      "hanzi": "我们去练剑吧",
+      "vi": "Chúng ta đi luyện kiếm nhé.",
+      "en": "Let's go practice swordsmanship."
+    },
+    {
+      "startTime": 58.18,
+      "endTime": 62.18,
+      "hanzi": "刘坤困得要命",
+      "vi": "Lưu Khôn rất buồn ngủ.",
+      "en": "Liu Kun was extremely sleepy."
+    },
+    {
+      "startTime": 62.18,
+      "endTime": 65.1,
+      "hanzi": "但还是笑着说",
+      "vi": "Nhưng vẫn cười nói.",
+      "en": "But he still said with a smile."
+    },
+    {
+      "startTime": 65.1,
+      "endTime": 66.58,
+      "hanzi": "好",
+      "vi": "Được.",
+      "en": "Okay."
+    },
+    {
+      "startTime": 66.58,
+      "endTime": 68.7,
+      "hanzi": "一起去",
+      "vi": "Cùng đi.",
+      "en": "Let's go together."
+    },
+    {
+      "startTime": 68.7,
+      "endTime": 71.6,
+      "hanzi": "他拿起剑",
+      "vi": "Anh ấy nhặt lên thanh kiếm.",
+      "en": "He picked up the sword."
+    },
+    {
+      "startTime": 71.6,
+      "endTime": 74.54,
+      "hanzi": "跟在主题后面",
+      "vi": "Theo sau Zhu Ti.",
+      "en": "Following Zhu Ti."
+    },
+    {
+      "startTime": 74.54,
+      "endTime": 77.62,
+      "hanzi": "月亮很亮",
+      "vi": "Mặt trăng sáng rực.",
+      "en": "The moon was bright."
+    },
+    {
+      "startTime": 77.62,
+      "endTime": 79.74,
+      "hanzi": "风很轻",
+      "vi": "Gió nhẹ nhàng.",
+      "en": "The wind was gentle."
+    },
+    {
+      "startTime": 81.02,
+      "endTime": 83.8,
+      "hanzi": "他们在月光下练剑",
+      "vi": "Họ luyện kiếm dưới ánh trăng.",
+      "en": "They practiced swordsmanship under the moonlight."
+    },
+    {
+      "startTime": 83.8,
+      "endTime": 87.22,
+      "hanzi": "动作整齐有力",
+      "vi": "Các động tác gọn gàng và mạnh mẽ.",
+      "en": "Their movements were orderly and powerful."
+    },
+    {
+      "startTime": 87.22,
+      "endTime": 90.54,
+      "hanzi": "从那天起",
+      "vi": "Từ ngày đó trở đi.",
+      "en": "From that day on."
+    },
+    {
+      "startTime": 90.54,
+      "endTime": 95.32,
+      "hanzi": "他们每天听到鸡叫就起来练剑",
+      "vi": "Mỗi ngày, họ nghe tiếng gà gáy thì đứng dậy luyện kiếm.",
+      "en": "Every day, they would get up to practice swordsmanship when they heard the rooster crow."
+    },
+    {
+      "startTime": 95.32,
+      "endTime": 99.34,
+      "hanzi": "不管天气冷还是热",
+      "vi": "Dù thời tiết lạnh hay nóng.",
+      "en": "Regardless of whether the weather was cold or hot."
+    },
+    {
+      "startTime": 99.34,
+      "endTime": 102.34,
+      "hanzi": "他们都没有停下",
+      "vi": "Họ không bao giờ dừng lại.",
+      "en": "They never stopped."
+    },
+    {
+      "startTime": 102.34,
+      "endTime": 105.6,
+      "hanzi": "多年以后",
+      "vi": "Nhiều năm sau.",
+      "en": "Many years later."
+    },
+    {
+      "startTime": 105.6,
+      "endTime": 109.48,
+      "hanzi": "他们都成了有名的将军",
+      "vi": "Họ đều trở thành những vị tướng nổi tiếng.",
+      "en": "They all became famous generals."
+    },
+    {
+      "startTime": 110.68,
+      "endTime": 112.28,
+      "hanzi": "人们说",
+      "vi": "Mọi người nói.",
+      "en": "People say."
+    },
+    {
+      "startTime": 112.28,
+      "endTime": 114.76,
+      "hanzi": "他们成功",
+      "vi": "Họ đã thành công.",
+      "en": "They succeeded."
+    },
+    {
+      "startTime": 114.76,
+      "endTime": 126.42,
+      "hanzi": "因为他们努力文鸡起舞的意思是听到鸡叫就起床练剑",
+      "vi": "Bởi vì họ nỗ lực, thành ngữ \"Văn gà khởi múa\" có nghĩa là khi nghe tiếng gà gáy, họ dậy lên luyện kiếm.",
+      "en": "Because of their hard work, the idiom \"Wenji rises to dance\" means that upon hearing the rooster, they get up to practice swordsmanship."
+    },
+    {
+      "startTime": 126.42,
+      "endTime": 130.76,
+      "hanzi": "比喻一个人积极上进",
+      "vi": "Ẩn dụ cho một người tích cực và tiến bộ.",
+      "en": "A metaphor for a person who is proactive and ambitious."
+    },
+    {
+      "startTime": 130.76,
+      "endTime": 133.12,
+      "hanzi": "坚持努力",
+      "vi": "Kiên trì nỗ lực.",
+      "en": "Persist in effort."
+    }
+  ],
+  "4rXavvpJoOY": [
+    {
+      "startTime": 0,
+      "endTime": 1.9,
+      "hanzi": "快递丢了。",
+      "vi": "Bưu kiện đã bị mất.",
+      "en": "The package got lost."
+    },
+    {
+      "startTime": 3.08,
+      "endTime": 6.44,
+      "hanzi": "点击CC,开启字幕。",
+      "vi": "Nhấn CC để bật phụ đề.",
+      "en": "Click CC to turn on subtitles."
+    },
+    {
+      "startTime": 8,
+      "endTime": 10.02,
+      "hanzi": "球球的窝坏了。",
+      "vi": "Chuồng của Qiuqiu bị hỏng.",
+      "en": "Qiuqiu's nest is broken."
+    },
+    {
+      "startTime": 12.36,
+      "endTime": 16.2,
+      "hanzi": "妈妈,我们给球球买个新窝吧。",
+      "vi": "Mẹ ơi, chúng mình mua một cái chuồng mới cho Qiuqiu nhé.",
+      "en": "Mom, let's buy a new nest for Qiuqiu."
+    },
+    {
+      "startTime": 18.3,
+      "endTime": 22.46,
+      "hanzi": "我们在淘宝上找找有没有合适的。",
+      "vi": "Chúng mình sẽ tìm trên Taobao xem có cái nào phù hợp không.",
+      "en": "We'll look on Taobao to see if there's a suitable one."
+    },
+    {
+      "startTime": 24.62,
+      "endTime": 28,
+      "hanzi": "两个人一边看,一边选。",
+      "vi": "Hai người vừa xem vừa chọn.",
+      "en": "The two of them look and choose at the same time."
+    },
+    {
+      "startTime": 30,
+      "endTime": 34.2,
+      "hanzi": "买完以后,佳佳特别开心。",
+      "vi": "Mua xong, Jiayi rất vui.",
+      "en": "After buying it, Jiayi was especially happy."
+    },
+    {
+      "startTime": 36.02,
+      "endTime": 38.8,
+      "hanzi": "她希望快递快点来。",
+      "vi": "Cô ấy mong muốn bưu kiện đến nhanh hơn.",
+      "en": "She hopes the delivery comes faster."
+    },
+    {
+      "startTime": 41.16,
+      "endTime": 44.38,
+      "hanzi": "第二天一早,她就问妈妈。",
+      "vi": "Sáng hôm sau, cô ấy đã hỏi mẹ.",
+      "en": "Early the next day, she asked her mother."
+    },
+    {
+      "startTime": 46.34,
+      "endTime": 49.12,
+      "hanzi": "妈妈,快递到哪儿了?",
+      "vi": "Mẹ ơi, bưu kiện đã đến đâu rồi?",
+      "en": "Mom, where is the package?"
+    },
+    {
+      "startTime": 50.88,
+      "endTime": 53.14,
+      "hanzi": "妈妈看了看手机。",
+      "vi": "Mẹ nhìn vào điện thoại.",
+      "en": "Mom looked at her phone."
+    },
+    {
+      "startTime": 54.8,
+      "endTime": 57.56,
+      "hanzi": "还在路上呢,没那么快。",
+      "vi": "Vẫn đang trên đường, chưa tới nhanh như vậy.",
+      "en": "It's still on the way, not that fast."
+    },
+    {
+      "startTime": 60,
+      "endTime": 63.18,
+      "hanzi": "第三天,佳佳又问。",
+      "vi": "Ngày thứ ba, Jiayi lại hỏi.",
+      "en": "On the third day, Jiayi asked again."
+    },
+    {
+      "startTime": 65.52,
+      "endTime": 68.62,
+      "hanzi": "妈妈,快递今天能到吧?",
+      "vi": "Mẹ ơi, bưu kiện có tới hôm nay không?",
+      "en": "Mom, will the package arrive today?"
+    },
+    {
+      "startTime": 70.66,
+      "endTime": 72.98,
+      "hanzi": "今天应该就能到了。",
+      "vi": "Hôm nay chắc sẽ đến.",
+      "en": "It should arrive today."
+    },
+    {
+      "startTime": 75.16,
+      "endTime": 79.8,
+      "hanzi": "可是到了晚上,快递还是没有来。",
+      "vi": "Nhưng đến buổi tối, bưu kiện vẫn chưa tới.",
+      "en": "But by evening, the package still hadn't arrived."
+    },
+    {
+      "startTime": 81.7,
+      "endTime": 84.1,
+      "hanzi": "佳佳有一点着急。",
+      "vi": "Jiayi hơi lo lắng.",
+      "en": "Jiayi is a bit anxious."
+    },
+    {
+      "startTime": 86.54,
+      "endTime": 89.24,
+      "hanzi": "妈妈,快递怎么还没到?",
+      "vi": "Mẹ ơi, sao bưu kiện vẫn chưa tới?",
+      "en": "Mom, why hasn't the package arrived yet?"
+    },
+    {
+      "startTime": 90,
+      "endTime": 94.92,
+      "hanzi": "奇怪,一般三天就到了。",
+      "vi": "Lạ thật, thường chỉ ba ngày là tới.",
+      "en": "Strange, it usually arrives in three days."
+    },
+    {
+      "startTime": 97.16,
+      "endTime": 99.62,
+      "hanzi": "我问问客服怎么回事。",
+      "vi": "Mình sẽ hỏi bộ phận chăm sóc khách hàng xem chuyện gì xảy ra.",
+      "en": "I'll ask customer service what's going on."
+    },
+    {
+      "startTime": 102.26,
+      "endTime": 104.52,
+      "hanzi": "过了一会儿,佳佳问。",
+      "vi": "Sau một lúc, Jiayi hỏi.",
+      "en": "After a while, Jiayi asked."
+    },
+    {
+      "startTime": 106.58,
+      "endTime": 107.3,
+      "hanzi": "怎么样?",
+      "vi": "Thế sao?",
+      "en": "How is it?"
+    },
+    {
+      "startTime": 109.38,
+      "endTime": 111.44,
+      "hanzi": "客服怎么说的?",
+      "vi": "Nhân viên hỗ trợ nói gì?",
+      "en": "What did the customer service say?"
+    },
+    {
+      "startTime": 113.3,
+      "endTime": 127.34,
+      "hanzi": "客服说,快递可能丢了。他把钱退给我们了。丢了?怎么就丢了呢?",
+      "vi": "Nhân viên hỗ trợ nói rằng bưu kiện có thể đã bị mất. Họ đã hoàn tiền cho chúng tôi. Mất? Sao lại mất được?",
+      "en": "Customer service said the package might have been lost. They refunded us. Lost? How could it be lost?"
+    },
+    {
+      "startTime": 128.58,
+      "endTime": 131.52,
+      "hanzi": "我都等了三天了。",
+      "vi": "Tôi đã chờ ba ngày rồi.",
+      "en": "I've been waiting for three days."
+    },
+    {
+      "startTime": 134.04,
+      "endTime": 137.16,
+      "hanzi": "就是啊,真没办法。",
+      "vi": "Đúng vậy, thật không có cách nào.",
+      "en": "Exactly, there's really nothing we can do."
+    },
+    {
+      "startTime": 138.7,
+      "endTime": 140.76,
+      "hanzi": "他也给我们道歉了。",
+      "vi": "Họ cũng đã xin lỗi chúng ta.",
+      "en": "They also apologized to us."
+    },
+    {
+      "startTime": 140.76,
+      "endTime": 145.88,
+      "hanzi": "我们重新选一个更好的吧",
+      "vi": "Chúng mình chọn một cái tốt hơn nhé.",
+      "en": "Let's pick a better one again."
+    },
+    {
+      "startTime": 145.88,
+      "endTime": 154.24,
+      "hanzi": "这一次,他们一起选了一个又大又软的新狗窝",
+      "vi": "Lần này, họ cùng nhau chọn một chiếc chuồng chó mới to và mềm.",
+      "en": "This time, they together chose a new dog house that's big and soft."
+    },
+    {
+      "startTime": 154.24,
+      "endTime": 159.26,
+      "hanzi": "佳佳又开始等快递",
+      "vi": "Jiayi lại bắt đầu chờ bưu kiện.",
+      "en": "Jiayi started waiting for the package again."
+    },
+    {
+      "startTime": 161.26,
+      "endTime": 165.16,
+      "hanzi": "三天后,快递终于到了",
+      "vi": "Ba ngày sau, bưu kiện cuối cùng đã tới.",
+      "en": "Three days later, the package finally arrived."
+    },
+    {
+      "startTime": 165.16,
+      "endTime": 170.04,
+      "hanzi": "佳佳特别开心",
+      "vi": "Jiayi rất vui.",
+      "en": "Jiayi was especially happy."
+    },
+    {
+      "startTime": 170.04,
+      "endTime": 175.46,
+      "hanzi": "妈妈,球球的新窝到了",
+      "vi": "Mẹ ơi, chuồng mới của Qiuqiu đã tới.",
+      "en": "Mom, Qiuqiu's new nest has arrived."
+    },
+    {
+      "startTime": 175.46,
+      "endTime": 179.44,
+      "hanzi": "妈妈也很开心",
+      "vi": "Mẹ cũng rất vui.",
+      "en": "Mom is also happy."
+    },
+    {
+      "startTime": 179.44,
+      "endTime": 182.52,
+      "hanzi": "终于到了",
+      "vi": "Cuối cùng đã tới.",
+      "en": "Finally arrived."
+    }
+  ],
+  "EAq7KelTKKM": [
+    {
+      "startTime": 0,
+      "endTime": 1.68,
+      "hanzi": "停电了。",
+      "vi": "Mất điện rồi.",
+      "en": "The power went out."
+    },
+    {
+      "startTime": 3.14,
+      "endTime": 6.5,
+      "hanzi": "点击CC,开启字幕。",
+      "vi": "Nhấn CC để bật phụ đề.",
+      "en": "Click CC to turn on subtitles."
+    },
+    {
+      "startTime": 7.9,
+      "endTime": 12.74,
+      "hanzi": "晚饭后,妈妈在陪琪琪看动画片。",
+      "vi": "Sau bữa tối, mẹ ngồi cùng Kiki xem phim hoạt hình.",
+      "en": "After dinner, Mom is watching cartoons with Kiki."
+    },
+    {
+      "startTime": 14.6,
+      "endTime": 17.44,
+      "hanzi": "爸爸在沙发上看手机。",
+      "vi": "Bố đang xem điện thoại trên ghế sofa.",
+      "en": "Dad is looking at his phone on the sofa."
+    },
+    {
+      "startTime": 19.84,
+      "endTime": 22.9,
+      "hanzi": "突然,屋里一下子黑了。",
+      "vi": "Đột nhiên, phòng tối hẳn.",
+      "en": "Suddenly, the room went dark."
+    },
+    {
+      "startTime": 25.28,
+      "endTime": 28.26,
+      "hanzi": "琪琪有点怕,大声问。",
+      "vi": "Kiki hơi sợ, lên tiếng hỏi to.",
+      "en": "Kiki was a little scared and asked loudly."
+    },
+    {
+      "startTime": 30,
+      "endTime": 31.6,
+      "hanzi": "妈妈,怎么了?",
+      "vi": "Mẹ ơi, sao vậy?",
+      "en": "Mom, what's wrong?"
+    },
+    {
+      "startTime": 33.58,
+      "endTime": 36.08,
+      "hanzi": "没事,是停电了。",
+      "vi": "Không sao, chỉ là mất điện.",
+      "en": "It's okay, it's just a power outage."
+    },
+    {
+      "startTime": 38.3,
+      "endTime": 42.76,
+      "hanzi": "爸爸打开手机上的手电筒,说,",
+      "vi": "Bố bật đèn pin trên điện thoại và nói,",
+      "en": "Dad turned on the flashlight on his phone and said,"
+    },
+    {
+      "startTime": 44.2,
+      "endTime": 47.72,
+      "hanzi": "别怕,爸爸这里有光。",
+      "vi": "Đừng sợ, bố có ánh sáng ở đây.",
+      "en": "Don't be afraid, Dad has light here."
+    },
+    {
+      "startTime": 49.92,
+      "endTime": 50.78,
+      "hanzi": "妈妈说,",
+      "vi": "Mẹ nói,",
+      "en": "Mom said,"
+    },
+    {
+      "startTime": 52.26,
+      "endTime": 55.7,
+      "hanzi": "我记得家里有蜡烛,我去找找。",
+      "vi": "Con nhớ nhà có nến, mình sẽ đi tìm.",
+      "en": "I remember we have candles at home, I'll go look for them."
+    },
+    {
+      "startTime": 55.7,
+      "endTime": 62.12,
+      "hanzi": "很快,妈妈拿着蜡烛回来了",
+      "vi": "Rất nhanh, mẹ mang nến quay lại.",
+      "en": "Soon, Mom returned holding a candle."
+    },
+    {
+      "startTime": 62.12,
+      "endTime": 66.82,
+      "hanzi": "房间里马上亮了一点",
+      "vi": "Phòng ngay lập tức sáng lên một chút.",
+      "en": "The room immediately lit up a little."
+    },
+    {
+      "startTime": 66.82,
+      "endTime": 73.92,
+      "hanzi": "琪琪看着妈妈的影子,大笑起来",
+      "vi": "Kiki nhìn bóng của mẹ và cười to.",
+      "en": "Kiki looked at Mom's shadow and burst into laughter."
+    },
+    {
+      "startTime": 73.92,
+      "endTime": 79.08,
+      "hanzi": "妈妈,你看,你怎么那么高呀",
+      "vi": "Mẹ ơi, nhìn kìa, sao mẹ cao quá vậy?",
+      "en": "Mom, look, why are you so tall?"
+    },
+    {
+      "startTime": 80.3,
+      "endTime": 83.92,
+      "hanzi": "妈妈看了看影子,笑了",
+      "vi": "Mẹ nhìn bóng và cười.",
+      "en": "Mom looked at the shadow and laughed."
+    },
+    {
+      "startTime": 83.92,
+      "endTime": 86.92,
+      "hanzi": "还真是",
+      "vi": "Thật là như vậy.",
+      "en": "It really is."
+    },
+    {
+      "startTime": 86.92,
+      "endTime": 91.92,
+      "hanzi": "琪琪跑到蜡烛前面",
+      "vi": "Kiki chạy tới trước ngọn nến.",
+      "en": "Kiki ran to the front of the candle."
+    },
+    {
+      "startTime": 91.92,
+      "endTime": 93.98,
+      "hanzi": "举起双手",
+      "vi": "Giơ hai tay lên.",
+      "en": "She raised both hands."
+    },
+    {
+      "startTime": 93.98,
+      "endTime": 98.54,
+      "hanzi": "妈妈 爸爸 你们看",
+      "vi": "Mẹ, bố, các con xem này",
+      "en": "Mom, Dad, look."
+    },
+    {
+      "startTime": 98.54,
+      "endTime": 103.24,
+      "hanzi": "我一下就长这么高了",
+      "vi": "Mình ngay lập tức cao như thế này.",
+      "en": "I instantly grew this tall."
+    },
+    {
+      "startTime": 103.24,
+      "endTime": 110.22,
+      "hanzi": "这时 爸爸把手放在蜡烛的前面",
+      "vi": "Lúc này, bố đặt tay trước ngọn nến.",
+      "en": "At this moment, Dad placed his hand in front of the candle."
+    },
+    {
+      "startTime": 110.22,
+      "endTime": 114.9,
+      "hanzi": "他在墙上做了一个影子",
+      "vi": "Ông tạo một hình bóng trên tường.",
+      "en": "He made a shadow on the wall."
+    },
+    {
+      "startTime": 114.9,
+      "endTime": 123.44,
+      "hanzi": "学着小狗叫汪!琪琪笑了起来。",
+      "vi": "Giống như chó con sủa 'gâu'! Kiki cười lên.",
+      "en": "Imitating a puppy barking 'woof'! Kiki laughed."
+    },
+    {
+      "startTime": 125.2,
+      "endTime": 128.26,
+      "hanzi": "啊,是一只小狗!",
+      "vi": "Ah, là một con chó con!",
+      "en": "Ah, it's a little dog!"
+    },
+    {
+      "startTime": 130.38,
+      "endTime": 133.22,
+      "hanzi": "妈妈伸出两个手指,",
+      "vi": "Mẹ đưa ra hai ngón tay,",
+      "en": "Mom extended two fingers,"
+    },
+    {
+      "startTime": 133.8,
+      "endTime": 135.74,
+      "hanzi": "做了一只小兔子。",
+      "vi": "để tạo hình một con thỏ nhỏ.",
+      "en": "to make a little rabbit."
+    },
+    {
+      "startTime": 137.36,
+      "endTime": 140.26,
+      "hanzi": "看,我的小兔子在跳!",
+      "vi": "Nhìn kìa, thỏ con của mình đang nhảy!",
+      "en": "Look, my little rabbit is hopping!"
+    },
+    {
+      "startTime": 140.26,
+      "endTime": 145.32,
+      "hanzi": "琪琪觉得太好玩了",
+      "vi": "Kiki thấy thật là vui quá.",
+      "en": "Kiki thought it was so much fun."
+    },
+    {
+      "startTime": 145.32,
+      "endTime": 148.58,
+      "hanzi": "两只手做了一只小鸟",
+      "vi": "Hai tay tạo thành một con chim nhỏ.",
+      "en": "Two hands formed a little bird."
+    },
+    {
+      "startTime": 148.58,
+      "endTime": 152.68,
+      "hanzi": "她高兴地喊",
+      "vi": "Cô ấy hò reo vui mừng",
+      "en": "She shouted happily."
+    },
+    {
+      "startTime": 152.68,
+      "endTime": 155.64,
+      "hanzi": "我的小鸟在飞",
+      "vi": "Con chim nhỏ của tôi đang bay.",
+      "en": "My little bird is flying."
+    },
+    {
+      "startTime": 155.64,
+      "endTime": 159.54,
+      "hanzi": "飞呀 飞呀",
+      "vi": "Bay đi, bay đi",
+      "en": "Fly, fly"
+    },
+    {
+      "startTime": 159.54,
+      "endTime": 164.16,
+      "hanzi": "飞到小兔子的头上了",
+      "vi": "Đã bay lên đầu thỏ con rồi.",
+      "en": "It flew onto the little rabbit's head."
+    }
+  ],
+  "gj07c8OiLJ0": [
+    {
+      "startTime": 0,
+      "endTime": 27.3,
+      "hanzi": "我叫苏晴,今年24岁,我以前和爸爸妈妈住在一起,但是现在我在一个新的城市工作,上个星期我搬到了一个新家,我的家在屋楼,房子不大,但是很干净,也很漂亮,客厅里有一张沙发,一张桌子和一台电视,",
+      "vi": "Tên tôi là Su Qing, năm nay tôi 24 tuổi. Trước đây tôi sống cùng bố mẹ, nhưng bây giờ tôi làm việc ở một thành phố mới. Tuần trước tôi chuyển đến một ngôi nhà mới. Nhà tôi ở trong một tòa nhà chung cư, không rộng rãi nhưng rất sạch sẽ và đẹp mắt. Phòng khách có một chiếc ghế sofa, một bàn và một chiếc tivi.",
+      "en": "My name is Su Qing, I am 24 years old. I used to live with my parents, but now I work in a new city. Last week I moved to a new home. My home is in an apartment building; the house is not big, but it is clean and beautiful. The living room has a sofa, a table, and a TV."
+    },
+    {
+      "startTime": 27.3,
+      "endTime": 30.76,
+      "hanzi": "窗户旁边还有一盆漂亮的花",
+      "vi": "Bên cạnh cửa sổ còn có một chậu hoa đẹp.",
+      "en": "Next to the window there is also a beautiful potted flower."
+    },
+    {
+      "startTime": 30.76,
+      "endTime": 34.12,
+      "hanzi": "我看着我的新家开心地笑了",
+      "vi": "Tôi nhìn ngôi nhà mới của mình và cười vui vẻ.",
+      "en": "I looked at my new home and smiled happily."
+    },
+    {
+      "startTime": 34.12,
+      "endTime": 35.4,
+      "hanzi": "太好了",
+      "vi": "Thật tuyệt!",
+      "en": "That's great!"
+    },
+    {
+      "startTime": 35.4,
+      "endTime": 38.04,
+      "hanzi": "我终于有自己的家了",
+      "vi": "Cuối cùng tôi đã có ngôi nhà của riêng mình.",
+      "en": "I finally have my own home."
+    },
+    {
+      "startTime": 38.04,
+      "endTime": 41.76,
+      "hanzi": "可是我还不认识这里的人",
+      "vi": "Nhưng tôi vẫn chưa biết ai ở đây.",
+      "en": "But I still don't know anyone here."
+    },
+    {
+      "startTime": 41.76,
+      "endTime": 44.06,
+      "hanzi": "搬来的第一天晚上",
+      "vi": "Đêm đầu tiên sau khi chuyển đến.",
+      "en": "The first night after moving in."
+    },
+    {
+      "startTime": 44.06,
+      "endTime": 45.92,
+      "hanzi": "我一个人在家",
+      "vi": "Tôi ở một mình trong nhà.",
+      "en": "I am alone at home."
+    },
+    {
+      "startTime": 45.92,
+      "endTime": 48.14,
+      "hanzi": "吃完晚饭以后",
+      "vi": "Sau khi ăn tối.",
+      "en": "After dinner."
+    },
+    {
+      "startTime": 48.14,
+      "endTime": 50.42,
+      "hanzi": "我坐在沙发上看书",
+      "vi": "Tôi ngồi trên ghế sofa đọc sách.",
+      "en": "I sit on the sofa reading a book."
+    },
+    {
+      "startTime": 50.42,
+      "endTime": 53.76,
+      "hanzi": "突然我听到了一个声音",
+      "vi": "Đột nhiên tôi nghe thấy một tiếng động.",
+      "en": "Suddenly I heard a sound."
+    },
+    {
+      "startTime": 53.76,
+      "endTime": 55.32,
+      "hanzi": "是音乐",
+      "vi": "Đó là âm nhạc.",
+      "en": "It was music."
+    },
+    {
+      "startTime": 55.32,
+      "endTime": 58.5,
+      "hanzi": "我放下书认真地听",
+      "vi": "Tôi đặt cuốn sách xuống và lắng nghe một cách chăm chú.",
+      "en": "I put down the book and listened attentively."
+    },
+    {
+      "startTime": 58.5,
+      "endTime": 61.18,
+      "hanzi": "一 谁在单钢琴",
+      "vi": "Ai đang chơi piano?",
+      "en": "Who is playing the piano?"
+    },
+    {
+      "startTime": 61.18,
+      "endTime": 64.26,
+      "hanzi": "音乐是从隔壁传来的",
+      "vi": "Âm nhạc phát ra từ căn hộ bên cạnh.",
+      "en": "The music is coming from next door."
+    },
+    {
+      "startTime": 64.26,
+      "endTime": 67.24,
+      "hanzi": "钢琴声很轻也很好听",
+      "vi": "Tiếng piano nhẹ nhàng và rất dễ nghe.",
+      "en": "The piano sound is soft and pleasant."
+    },
+    {
+      "startTime": 67.24,
+      "endTime": 69.32,
+      "hanzi": "我看了看手机",
+      "vi": "Tôi nhìn vào điện thoại.",
+      "en": "I looked at my phone."
+    },
+    {
+      "startTime": 69.32,
+      "endTime": 72.28,
+      "hanzi": "晚上九点我笑了笑",
+      "vi": "Lúc 9 giờ tối, tôi mỉm cười.",
+      "en": "At 9 p.m., I smiled."
+    },
+    {
+      "startTime": 72.28,
+      "endTime": 75.94,
+      "hanzi": "原来我的邻居会单钢琴",
+      "vi": "Hóa ra hàng xóm của tôi biết chơi piano.",
+      "en": "It turns out my neighbor can play the piano."
+    },
+    {
+      "startTime": 75.94,
+      "endTime": 79.58,
+      "hanzi": "那天晚上我听着音乐",
+      "vi": "Đêm hôm đó tôi nghe nhạc.",
+      "en": "That night I listened to the music."
+    },
+    {
+      "startTime": 79.58,
+      "endTime": 81.28,
+      "hanzi": "慢慢睡着了",
+      "vi": "Từ từ tôi ngủ say.",
+      "en": "I gradually fell asleep."
+    },
+    {
+      "startTime": 81.72,
+      "endTime": 84.18,
+      "hanzi": "第二天晚上酒店到了",
+      "vi": "Đêm hôm sau tôi đến khách sạn.",
+      "en": "I arrived at the hotel the next night."
+    },
+    {
+      "startTime": 84.18,
+      "endTime": 86.82,
+      "hanzi": "钢琴声又开始了",
+      "vi": "Tiếng piano lại vang lên.",
+      "en": "The piano music started again."
+    },
+    {
+      "startTime": 86.82,
+      "endTime": 89.2,
+      "hanzi": "第三天也是一样",
+      "vi": "Ngày thứ ba cũng như vậy.",
+      "en": "The same thing happened on the third day."
+    },
+    {
+      "startTime": 89.2,
+      "endTime": 92.16,
+      "hanzi": "第四天还是一样",
+      "vi": "Ngày thứ tư vẫn như vậy.",
+      "en": "It was the same on the fourth day."
+    },
+    {
+      "startTime": 92.16,
+      "endTime": 94.44,
+      "hanzi": "每天晚上九点",
+      "vi": "Mỗi tối lúc 9 giờ.",
+      "en": "Every night at 9 o'clock."
+    },
+    {
+      "startTime": 94.44,
+      "endTime": 96.62,
+      "hanzi": "我都会听到钢琴声",
+      "vi": "Tôi luôn nghe thấy tiếng piano.",
+      "en": "I always hear the piano."
+    },
+    {
+      "startTime": 96.62,
+      "endTime": 100.14,
+      "hanzi": "有时候音乐听起来很快乐",
+      "vi": "Đôi khi âm nhạc nghe rất vui vẻ.",
+      "en": "Sometimes the music sounds very happy."
+    },
+    {
+      "startTime": 100.14,
+      "endTime": 104.04,
+      "hanzi": "有时候音乐听起来有一点难过",
+      "vi": "Đôi khi âm nhạc nghe có chút buồn.",
+      "en": "Sometimes the music sounds a bit sad."
+    },
+    {
+      "startTime": 104.04,
+      "endTime": 105.72,
+      "hanzi": "我很好奇",
+      "vi": "Tôi rất tò mò.",
+      "en": "I am very curious."
+    },
+    {
+      "startTime": 105.72,
+      "endTime": 108.64,
+      "hanzi": "我的邻居是谁呢",
+      "vi": "Hàng xóm của tôi là ai?",
+      "en": "Who is my neighbor?"
+    },
+    {
+      "startTime": 108.64,
+      "endTime": 111.38,
+      "hanzi": "是一个年轻人吗",
+      "vi": "Có phải là một người trẻ không?",
+      "en": "Is it a young person?"
+    },
+    {
+      "startTime": 111.76,
+      "endTime": 113.38,
+      "hanzi": "还是一个老人",
+      "vi": "Hay là một người già?",
+      "en": "Or an elderly person?"
+    },
+    {
+      "startTime": 113.38,
+      "endTime": 126.3,
+      "hanzi": "我每天都想知道答案可是我从来没有见过他星期五早上我准备去上班我打开门发现地上有一张纸",
+      "vi": "Mỗi ngày tôi đều muốn biết câu trả lời nhưng tôi chưa bao giờ gặp anh ấy. Vào sáng thứ Sáu, khi chuẩn bị đi làm, tôi mở cửa và thấy một tờ giấy trên sàn.",
+      "en": "I think about the answer every day, but I have never seen him. On Friday morning I was getting ready for work, I opened the door and found a piece of paper on the floor."
+    },
+    {
+      "startTime": 126.3,
+      "endTime": 128.34,
+      "hanzi": "这是什么",
+      "vi": "这是什么",
+      "en": "这是什么"
+    }
+  ],
+  "Ej7WiqJRb7o": [
+    {
+      "startTime": 0,
+      "endTime": 8.68,
+      "hanzi": "大家好,今天我们一边学中文,一边做一道很简单的中国家常菜,做番茄炒蛋其实很简单。",
+      "vi": "Chào mọi người, hôm nay chúng ta sẽ vừa học tiếng Trung vừa làm một món ăn gia đình Trung Quốc rất đơn giản, làm trứng xào cà chua thực sự dễ dàng.",
+      "en": "Hello everyone, today we’ll both learn Chinese and make a very simple Chinese home-cooked dish; making tomato scrambled eggs is actually easy."
+    },
+    {
+      "startTime": 10.44,
+      "endTime": 11.48,
+      "hanzi": "番茄",
+      "vi": "Cà chua",
+      "en": "Tomato"
+    },
+    {
+      "startTime": 11.48,
+      "endTime": 13.56,
+      "hanzi": "鸡蛋",
+      "vi": "Trứng",
+      "en": "Egg"
+    },
+    {
+      "startTime": 13.56,
+      "endTime": 15.22,
+      "hanzi": "葱",
+      "vi": "Hành lá",
+      "en": "Green onion"
+    },
+    {
+      "startTime": 15.22,
+      "endTime": 17.34,
+      "hanzi": "盐",
+      "vi": "Muối",
+      "en": "Salt"
+    },
+    {
+      "startTime": 17.34,
+      "endTime": 20.52,
+      "hanzi": "还有油",
+      "vi": "Và còn dầu",
+      "en": "And oil"
+    },
+    {
+      "startTime": 20.52,
+      "endTime": 28.4,
+      "hanzi": "首先,我们来准备番茄,先把番茄洗干净。",
+      "vi": "Đầu tiên, chúng ta chuẩn bị cà chua, rửa sạch cà chua.",
+      "en": "First, let's prepare the tomatoes by washing them clean."
+    },
+    {
+      "startTime": 30,
+      "endTime": 38.18,
+      "hanzi": "然后把番茄切成小块",
+      "vi": "Sau đó, cắt cà chua thành những miếng nhỏ.",
+      "en": "Then cut the tomatoes into small pieces."
+    },
+    {
+      "startTime": 38.18,
+      "endTime": 47.36,
+      "hanzi": "切的时候要小心哦",
+      "vi": "Cắt khi cần cẩn thận nhé.",
+      "en": "Be careful when cutting."
+    },
+    {
+      "startTime": 47.36,
+      "endTime": 50.78,
+      "hanzi": "接下来是鸡蛋",
+      "vi": "Tiếp theo là trứng.",
+      "en": "Next up are the eggs."
+    },
+    {
+      "startTime": 50.78,
+      "endTime": 53.98,
+      "hanzi": "我们先打两个鸡蛋",
+      "vi": "Chúng ta sẽ đập hai quả trứng.",
+      "en": "We first crack two eggs."
+    },
+    {
+      "startTime": 53.98,
+      "endTime": 56.44,
+      "hanzi": "再加一点盐",
+      "vi": "Thêm một chút muối.",
+      "en": "Add a little salt."
+    },
+    {
+      "startTime": 57.74,
+      "endTime": 69.62,
+      "hanzi": "然后把鸡蛋搅一搅现在可以开始做了先把锅烧热再放一点油",
+      "vi": "Sau đó khuấy trứng lên, bây giờ có thể bắt đầu; đầu tiên làm nóng chảo rồi cho một ít dầu.",
+      "en": "Then whisk the eggs; now you can start—first heat the pan and add a little oil."
+    },
+    {
+      "startTime": 69.62,
+      "endTime": 76.44,
+      "hanzi": "油热了以后把鸡蛋倒进去",
+      "vi": "Khi dầu nóng, đổ trứng vào.",
+      "en": "When the oil is hot, pour the eggs in."
+    },
+    {
+      "startTime": 80.08,
+      "endTime": 82.54,
+      "hanzi": "鸡蛋炒好以后先放在一边",
+      "vi": "Sau khi trứng chín, để sang một bên.",
+      "en": "After the eggs are cooked, set them aside."
+    },
+    {
+      "startTime": 82.54,
+      "endTime": 86.3,
+      "hanzi": "现在轮到番茄了",
+      "vi": "Bây giờ đến lượt cà chua.",
+      "en": "Now it's the tomatoes' turn."
+    },
+    {
+      "startTime": 86.3,
+      "endTime": 89.72,
+      "hanzi": "把番茄放进锅里",
+      "vi": "Cho cà chua vào chảo.",
+      "en": "Put the tomatoes into the pan."
+    },
+    {
+      "startTime": 89.72,
+      "endTime": 90.98,
+      "hanzi": "然后慢慢炒",
+      "vi": "Rồi xào nhẹ nhàng.",
+      "en": "Then stir-fry gently."
+    },
+    {
+      "startTime": 90.98,
+      "endTime": 94.68,
+      "hanzi": "番茄炒软了以后",
+      "vi": "Khi cà chua đã mềm.",
+      "en": "After the tomatoes become soft."
+    },
+    {
+      "startTime": 94.68,
+      "endTime": 96.1,
+      "hanzi": "加一点葱",
+      "vi": "Thêm một chút hành lá.",
+      "en": "Add a little green onion."
+    },
+    {
+      "startTime": 96.1,
+      "endTime": 101.1,
+      "hanzi": "然后把鸡蛋放回锅里",
+      "vi": "Sau đó cho trứng trở lại chảo.",
+      "en": "Then return the eggs to the pan."
+    },
+    {
+      "startTime": 101.1,
+      "endTime": 105.68,
+      "hanzi": "把它们一起炒一炒",
+      "vi": "Xào chung chúng lại.",
+      "en": "Stir-fry them together."
+    },
+    {
+      "startTime": 106.28,
+      "endTime": 112.98,
+      "hanzi": "好了",
+      "vi": "Xong rồi.",
+      "en": "Done."
+    },
+    {
+      "startTime": 112.98,
+      "endTime": 115.02,
+      "hanzi": "现在真的完成了",
+      "vi": "Bây giờ thực sự đã hoàn thành.",
+      "en": "Now it's truly finished."
+    },
+    {
+      "startTime": 115.02,
+      "endTime": 117.22,
+      "hanzi": "这就是番茄炒蛋",
+      "vi": "Đây là món trứng xào cà chua.",
+      "en": "This is tomato scrambled eggs."
+    },
+    {
+      "startTime": 117.22,
+      "endTime": 118.72,
+      "hanzi": "你会做吗",
+      "vi": "Bạn có thể làm được không?",
+      "en": "Can you make it?"
+    }
+  ],
+  "UKUY_0HSRE8": [
+    {
+      "startTime": 30,
+      "endTime": 44.16,
+      "hanzi": "呵呵,怎么了这是,先喝口水,你这是又在哪件事情上撞到那堵看不见的墙了?我猜猜看,是最近每天练琴,还是你给自己定下的那个高难度写作计划?",
+      "vi": "Hehe, sao rồi? Đầu tiên uống một hơi nước. Bạn lại va vào bức tường vô hình nào vậy? Để mình đoán xem, có phải vì dạo này bạn luyện đàn piano mỗi ngày, hay vì bạn tự đặt ra kế hoạch viết lách khó khăn?",
+      "en": "Hehe, what’s up? First, have a sip of water. Where did you hit that invisible wall again? Let me guess, is it because you’ve been practicing piano every day lately, or because you set yourself that high‑difficulty writing plan?"
+    },
+    {
+      "startTime": 44.16,
+      "endTime": 49.06,
+      "hanzi": "哎 两样都有 特别是写东西和学外语",
+      "vi": "Ờ, cả hai đều có, đặc biệt là viết lách và học ngoại ngữ.",
+      "en": "Sigh, I have both, especially writing and learning foreign languages."
+    },
+    {
+      "startTime": 49.06,
+      "endTime": 52.84,
+      "hanzi": "刚开始学的时候 每天学会五个生词",
+      "vi": "Khi mới bắt đầu học, tôi học được năm từ mới mỗi ngày.",
+      "en": "When I first started learning, I would pick up five new words each day."
+    },
+    {
+      "startTime": 52.84,
+      "endTime": 55.66,
+      "hanzi": "我就觉得自己能看懂全世界了",
+      "vi": "Tôi cảm thấy mình có thể hiểu hết thế giới.",
+      "en": "I felt like I could understand the whole world."
+    },
+    {
+      "startTime": 55.66,
+      "endTime": 59.78,
+      "hanzi": "可现在呢 我已经坚持学了快半年了",
+      "vi": "Nhưng bây giờ sao, tôi đã kiên trì học gần nửa năm rồi.",
+      "en": "But now, I’ve been persisting for almost half a year."
+    },
+    {
+      "startTime": 59.78,
+      "endTime": 65.24,
+      "hanzi": "词汇量明明比以前大得多 语法规则也记了满满两本",
+      "vi": "Vốn từ vựng rõ ràng đã tăng rất nhiều so với trước, và tôi đã ghi đầy đủ các quy tắc ngữ pháp trong hai cuốn sách.",
+      "en": "My vocabulary is clearly much larger than before, and I’ve filled two books with grammar rules."
+    },
+    {
+      "startTime": 65.24,
+      "endTime": 69.14,
+      "hanzi": "但昨天我试着用它写一篇短文章",
+      "vi": "Nhưng hôm qua tôi thử dùng chúng để viết một đoạn văn ngắn.",
+      "en": "But yesterday I tried to use them to write a short article."
+    },
+    {
+      "startTime": 69.26,
+      "endTime": 72.98,
+      "hanzi": "竟然写得结结巴巴 前言不搭后语",
+      "vi": "Kết quả lại là viết lắp bắp, lời nói không khớp nhau.",
+      "en": "It turned out stammering, with sentences that didn’t fit together."
+    },
+    {
+      "startTime": 72.98,
+      "endTime": 76,
+      "hanzi": "我真的特别沮丧",
+      "vi": "Tôi thực sự rất chán nản.",
+      "en": "I feel really discouraged."
+    },
+    {
+      "startTime": 76,
+      "endTime": 78.42,
+      "hanzi": "感觉自己不仅没有前进",
+      "vi": "Cảm giác như mình không chỉ không tiến bộ.",
+      "en": "It feels like I’m not only not moving forward."
+    },
+    {
+      "startTime": 78.42,
+      "endTime": 79.8,
+      "hanzi": "反而退步了",
+      "vi": "Mà còn thậm chí lùi lại.",
+      "en": "But actually regressing."
+    },
+    {
+      "startTime": 79.8,
+      "endTime": 82.18,
+      "hanzi": "你这种感觉太真实了",
+      "vi": "Cảm giác của bạn thật quá thực.",
+      "en": "Your feeling is so genuine."
+    },
+    {
+      "startTime": 82.18,
+      "endTime": 83.64,
+      "hanzi": "其实不只是你",
+      "vi": "Thực ra không chỉ có bạn.",
+      "en": "Actually, it’s not just you."
+    },
+    {
+      "startTime": 83.64,
+      "endTime": 86.84,
+      "hanzi": "几乎每一个在长期坚持做某件事的人",
+      "vi": "Gần như mọi người kiên trì làm một việc gì đó trong thời gian dài.",
+      "en": "Almost anyone who sticks with something for a long time."
+    },
+    {
+      "startTime": 86.84,
+      "endTime": 88.76,
+      "hanzi": "都会在某一个时间点",
+      "vi": "Sẽ có một thời điểm nào đó.",
+      "en": "Will reach a certain point."
+    },
+    {
+      "startTime": 88.76,
+      "endTime": 91.02,
+      "hanzi": "被这种深深的无力感击中",
+      "vi": "Bị cảm giác bất lực sâu sắc này đánh trúng.",
+      "en": "Being struck by this deep sense of helplessness."
+    },
+    {
+      "startTime": 91.02,
+      "endTime": 92.38,
+      "hanzi": "甚至可以说",
+      "vi": "Thậm chí có thể nói.",
+      "en": "One could even say."
+    },
+    {
+      "startTime": 92.38,
+      "endTime": 94.08,
+      "hanzi": "坚持的时间越久",
+      "vi": "Càng kiên trì lâu hơn.",
+      "en": "The longer you persist."
+    },
+    {
+      "startTime": 94.08,
+      "endTime": 97.52,
+      "hanzi": "想要放弃的念头就会变得越强烈",
+      "vi": "Ý định bỏ cuộc càng trở nên mạnh mẽ hơn.",
+      "en": "The urge to give up becomes stronger."
+    },
+    {
+      "startTime": 97.52,
+      "endTime": 97.86,
+      "hanzi": "对",
+      "vi": "Đúng.",
+      "en": "Right."
+    },
+    {
+      "startTime": 97.86,
+      "endTime": 99.5,
+      "hanzi": "就是这种感觉",
+      "vi": "Đó chính là cảm giác này.",
+      "en": "That’s exactly this feeling."
+    },
+    {
+      "startTime": 99.5,
+      "endTime": 101.86,
+      "hanzi": "这到底是怎么回事呢",
+      "vi": "Vậy chuyện này là sao vậy?",
+      "en": "What on earth is going on?"
+    },
+    {
+      "startTime": 101.86,
+      "endTime": 102.8,
+      "hanzi": "按理说",
+      "vi": "Lý thuyết nói rằng.",
+      "en": "Logically speaking."
+    },
+    {
+      "startTime": 102.8,
+      "endTime": 104.04,
+      "hanzi": "付出越多",
+      "vi": "Càng bỏ ra nhiều hơn.",
+      "en": "The more you invest."
+    },
+    {
+      "startTime": 104.04,
+      "endTime": 105.8,
+      "hanzi": "收获就应该越大",
+      "vi": "Thì thu được cũng nên càng lớn.",
+      "en": "The greater the harvest should be."
+    },
+    {
+      "startTime": 105.8,
+      "endTime": 108.5,
+      "hanzi": "信心也应该更足才对呀",
+      "vi": "Cũng nên có thêm tự tin hơn.",
+      "en": "Your confidence should also be higher."
+    },
+    {
+      "startTime": 108.5,
+      "endTime": 110.92,
+      "hanzi": "为什么付出的努力越多",
+      "vi": "Tại sao càng nỗ lực hơn...",
+      "en": "Why does the more effort you put in..."
+    },
+    {
+      "startTime": 110.92,
+      "endTime": 113.12,
+      "hanzi": "我的心理压力反而越大",
+      "vi": "我的心理压力反而越大",
+      "en": "我的心理压力反而越大"
+    },
+    {
+      "startTime": 113.12,
+      "endTime": 126.28,
+      "hanzi": "甚至觉得自己是在倒退呢这其实是一个非常美妙但又很折磨人的过程中国古代有一部非常伟大的哲学经典叫《道德经》里面有一句话叫",
+      "vi": "Nhưng áp lực tâm lý của tôi lại tăng lên.",
+      "en": "My psychological pressure actually increases."
+    },
+    {
+      "startTime": 126.28,
+      "endTime": 127.64,
+      "hanzi": "进道若退",
+      "vi": "进道若退",
+      "en": "进道若退"
+    },
+    {
+      "startTime": 127.64,
+      "endTime": 136.18,
+      "hanzi": "没错",
+      "vi": "没错",
+      "en": "没错"
+    },
+    {
+      "startTime": 136.18,
+      "endTime": 139.76,
+      "hanzi": "字面意思就是真正走向大道",
+      "vi": "字面意思就是真正走向大道",
+      "en": "字面意思就是真正走向大道"
+    },
+    {
+      "startTime": 139.76,
+      "endTime": 142.24,
+      "hanzi": "真正取得深刻进步的过程",
+      "vi": "真正取得深刻进步的过程",
+      "en": "真正取得深刻进步的过程"
+    },
+    {
+      "startTime": 142.24,
+      "endTime": 145.76,
+      "hanzi": "从表面上看往往非常像是在后退",
+      "vi": "从表面上看往往非常像是在后退",
+      "en": "从表面上看往往非常像是在后退"
+    },
+    {
+      "startTime": 145.76,
+      "endTime": 146.66,
+      "hanzi": "啊",
+      "vi": "啊",
+      "en": "啊"
+    }
+  ],
+  "JUM04yRkIS0": [
+    {
+      "startTime": 30,
+      "endTime": 31.78,
+      "hanzi": "现在终于有了一段",
+      "vi": "Bây giờ cuối cùng mình có một khoảng thời gian",
+      "en": "Now I finally have a period"
+    },
+    {
+      "startTime": 31.78,
+      "endTime": 33.86,
+      "hanzi": "只属于自己的安静时间",
+      "vi": "Thời gian yên tĩnh chỉ dành cho bản thân mình",
+      "en": "Quiet time that belongs only to me"
+    },
+    {
+      "startTime": 33.86,
+      "endTime": 35.84,
+      "hanzi": "你可以倒一杯温水",
+      "vi": "Bạn có thể rót một cốc nước ấm",
+      "en": "You can pour a cup of warm water"
+    },
+    {
+      "startTime": 35.84,
+      "endTime": 37.84,
+      "hanzi": "把肩膀轻轻放下来",
+      "vi": "Hạ nhẹ vai xuống",
+      "en": "Gently let your shoulders drop"
+    },
+    {
+      "startTime": 37.84,
+      "endTime": 39.68,
+      "hanzi": "慢慢跟着我们的声音",
+      "vi": "Từ từ theo tiếng nói của chúng tôi",
+      "en": "Slowly follow our voice"
+    },
+    {
+      "startTime": 39.68,
+      "endTime": 42.72,
+      "hanzi": "放松一下紧张了一天的心情",
+      "vi": "Thư giãn chút cho tâm trạng căng thẳng cả ngày",
+      "en": "Relax a bit from the tension of the whole day"
+    },
+    {
+      "startTime": 42.72,
+      "endTime": 43.36,
+      "hanzi": "没错",
+      "vi": "Đúng vậy",
+      "en": "That's right"
+    },
+    {
+      "startTime": 43.36,
+      "endTime": 45.66,
+      "hanzi": "每天晚上能这样和大家",
+      "vi": "Mỗi tối có thể như thế này với mọi người",
+      "en": "Being able to do this with everyone every night"
+    },
+    {
+      "startTime": 45.66,
+      "endTime": 47.16,
+      "hanzi": "像朋友一样聊聊天",
+      "vi": "Như bạn bè, trò chuyện",
+      "en": "Chat like friends"
+    },
+    {
+      "startTime": 47.16,
+      "endTime": 48.72,
+      "hanzi": "我觉得特别治愈",
+      "vi": "Tôi cảm thấy thật chữa lành",
+      "en": "I feel especially healing"
+    },
+    {
+      "startTime": 48.72,
+      "endTime": 50.2,
+      "hanzi": "不过李明",
+      "vi": "Nhưng Lý Minh",
+      "en": "But Li Ming"
+    },
+    {
+      "startTime": 50.2,
+      "endTime": 51.4,
+      "hanzi": "说实话",
+      "vi": "Nói thật",
+      "en": "To be honest"
+    },
+    {
+      "startTime": 51.4,
+      "endTime": 53.8,
+      "hanzi": "我今天晚上坐在话筒前面",
+      "vi": "Tối nay tôi ngồi trước micro",
+      "en": "Tonight I'm sitting in front of the microphone"
+    },
+    {
+      "startTime": 53.8,
+      "endTime": 56.68,
+      "hanzi": "心里其实有一点点说不出的沉重",
+      "vi": "Trong tim thật ra có chút nặng nề không thể diễn tả",
+      "en": "Inside, there's a bit of indescribable heaviness"
+    },
+    {
+      "startTime": 56.68,
+      "endTime": 58.1,
+      "hanzi": "感觉特别累",
+      "vi": "Cảm thấy rất mệt",
+      "en": "Feeling especially tired"
+    },
+    {
+      "startTime": 58.1,
+      "endTime": 59.18,
+      "hanzi": "怎么了王宇",
+      "vi": "Sao vậy, Vương Vũ?",
+      "en": "What's wrong, Wang Yu?"
+    },
+    {
+      "startTime": 59.18,
+      "endTime": 61.1,
+      "hanzi": "我看你今天过来的时候",
+      "vi": "Tôi thấy khi bạn đến hôm nay",
+      "en": "I saw that when you came today"
+    },
+    {
+      "startTime": 61.1,
+      "endTime": 62.52,
+      "hanzi": "就一直在叹气",
+      "vi": "Bạn cứ thở dài suốt",
+      "en": "You've been sighing all the time"
+    },
+    {
+      "startTime": 62.52,
+      "endTime": 65.16,
+      "hanzi": "黑眼圈也比前几天重了不少",
+      "vi": "Quầng thâm mắt cũng nặng hơn so với vài ngày trước",
+      "en": "The dark circles under your eyes have gotten much heavier than a few days ago"
+    },
+    {
+      "startTime": 65.16,
+      "endTime": 66.98,
+      "hanzi": "是不是最近没睡好",
+      "vi": "Có phải dạo này không ngủ ngon không?",
+      "en": "Haven't you been sleeping well lately?"
+    },
+    {
+      "startTime": 66.98,
+      "endTime": 68.54,
+      "hanzi": "遇到什么烦心事了",
+      "vi": "Có chuyện gì phiền lòng không?",
+      "en": "Did something bothering you happen?"
+    },
+    {
+      "startTime": 68.54,
+      "endTime": 71.12,
+      "hanzi": "其实也不是什么大事",
+      "vi": "Thực ra không phải là chuyện lớn",
+      "en": "Actually it's not a big deal"
+    },
+    {
+      "startTime": 71.12,
+      "endTime": 73.62,
+      "hanzi": "就是这几天我一直睡不着",
+      "vi": "Chỉ là dạo này tôi không ngủ được",
+      "en": "It's just that I haven't been able to sleep these past few days"
+    },
+    {
+      "startTime": 73.62,
+      "endTime": 74.94,
+      "hanzi": "上个周末",
+      "vi": "Cuối tuần vừa rồi",
+      "en": "Last weekend"
+    },
+    {
+      "startTime": 74.94,
+      "endTime": 77.92,
+      "hanzi": "我去大学同学小丽的新家做客了",
+      "vi": "Tôi đã đến thăm nhà mới của bạn cùng lớp Tiểu Lý",
+      "en": "I visited my university classmate Xiao Li's new home"
+    },
+    {
+      "startTime": 77.92,
+      "endTime": 80.26,
+      "hanzi": "她和她先生在市中心",
+      "vi": "Cô ấy và chồng cô ấy ở trung tâm thành phố",
+      "en": "She and her husband are in the city center"
+    },
+    {
+      "startTime": 80.26,
+      "endTime": 81.96,
+      "hanzi": "买了一套特别大的房子",
+      "vi": "Mua một căn nhà rất lớn",
+      "en": "Bought a particularly large house"
+    },
+    {
+      "startTime": 81.96,
+      "endTime": 83.32,
+      "hanzi": "有三个房间",
+      "vi": "Có ba phòng",
+      "en": "There are three rooms"
+    },
+    {
+      "startTime": 83.32,
+      "endTime": 84.64,
+      "hanzi": "还有一个大阳台",
+      "vi": "Và còn một ban công rộng",
+      "en": "And a big balcony"
+    },
+    {
+      "startTime": 84.64,
+      "endTime": 86.12,
+      "hanzi": "我回来以后",
+      "vi": "Sau khi tôi trở về",
+      "en": "After I came back"
+    },
+    {
+      "startTime": 86.12,
+      "endTime": 88.14,
+      "hanzi": "看了两个小时的租房软件",
+      "vi": "Tôi đã xem phần mềm cho thuê nhà trong hai giờ",
+      "en": "I spent two hours looking at rental apps"
+    },
+    {
+      "startTime": 88.14,
+      "endTime": 90.36,
+      "hanzi": "再看看自己小小的房间",
+      "vi": "Rồi nhìn lại căn phòng nhỏ bé của mình",
+      "en": "Then I looked at my own small room"
+    },
+    {
+      "startTime": 90.36,
+      "endTime": 92.2,
+      "hanzi": "突然觉得特别委屈",
+      "vi": "Bỗng cảm thấy rất bất công",
+      "en": "Suddenly felt especially aggrieved"
+    },
+    {
+      "startTime": 92.2,
+      "endTime": 93.96,
+      "hanzi": "心里很不是滋味",
+      "vi": "Trong tim cảm giác không dễ chịu",
+      "en": "It feels uneasy inside"
+    },
+    {
+      "startTime": 93.96,
+      "endTime": 96.7,
+      "hanzi": "原来是因为这个呀",
+      "vi": "Hóa ra là vì điều này mà",
+      "en": "So that's because of this"
+    }
   ]
 }
