@@ -192,6 +192,49 @@ export const useAppStore = create<AppState>((set, get) => ({
         set({ savedWords: mapped });
       }
 
+      // Sync videos from Supabase (merges custom localhost/Vercel imports with INITIAL_VIDEOS)
+      const { data: videoRows } = await client
+        .from('videos')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(60);
+
+      if (videoRows && videoRows.length > 0) {
+        const mappedVideos: VideoLesson[] = videoRows.map((r: Record<string, unknown>) => ({
+          id: String(r.id),
+          titleZh: String(r.title_zh || ''),
+          titleTraditional: String(r.title_trad || r.title_zh || ''),
+          titlePinyin: String(r.title_pinyin || ''),
+          titleVi: String(r.title_vi || ''),
+          titleEn: String(r.title_en || ''),
+          descriptionVi: String(r.description_vi || ''),
+          descriptionEn: String(r.description_en || ''),
+          youtubeId: r.youtube_id ? String(r.youtube_id) : undefined,
+          videoUrl: String(r.video_url || ''),
+          thumbnailUrl: String(r.thumbnail_url || ''),
+          durationSeconds: Number(r.duration_seconds || 180),
+          durationLabel: String(r.duration_label || '03:00'),
+          hskLevel: (String(r.hsk_level || 'HSK2') as HskLevel),
+          hskBadge: String(r.hsk_level || 'HSK2'),
+          category: String(r.category || 'Beginner'),
+          tabSection: (String(r.tab_section || 'library') as 'library' | 'explore' | 'shorts'),
+          learnersCount: String(r.learners_count || '12.4K'),
+          commentsCount: 0,
+          uploader: String(r.uploader || 'LIULIAN Official'),
+          createdAgo: String(r.created_ago || 'Gần đây'),
+          tags: Array.isArray(r.tags) ? (r.tags as string[]) : [],
+          subtitles: Array.isArray(r.subtitles) ? (r.subtitles as VideoLesson['subtitles']) : [],
+          vocabulary: Array.isArray(r.vocabulary) ? (r.vocabulary as VideoLesson['vocabulary']) : [],
+          quiz: Array.isArray(r.quiz) ? (r.quiz as VideoLesson['quiz']) : [],
+          mindmap: (r.mindmap as VideoLesson['mindmap']) || INITIAL_VIDEOS[0].mindmap,
+          studyGuide: (r.study_guide as VideoLesson['studyGuide']) || INITIAL_VIDEOS[0].studyGuide
+        }));
+
+        const existingIds = new Set(mappedVideos.map((v) => v.id));
+        const remainingSeeds = INITIAL_VIDEOS.filter((v) => !existingIds.has(v.id));
+        set({ videos: [...mappedVideos, ...remainingSeeds] });
+      }
+
       set({
         supabaseConnected: true,
         supabaseStatusMsg: 'Đã đồng bộ trực tiếp với Supabase PostgreSQL'

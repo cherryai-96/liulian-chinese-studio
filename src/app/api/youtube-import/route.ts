@@ -462,6 +462,62 @@ export async function POST(req: NextRequest) {
       req.headers.get('x-groq-key') || process.env.GROQ_API_KEY || '';
 
     const youtubeId = extractYouTubeId(urlOrId);
+
+    // Step 0: Check Supabase Cache first (Corodomo pattern: if any user/localhost already extracted this videoId, return instantly!)
+    if (youtubeId && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      try {
+        const sbRes = await fetch(
+          `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/videos?id=eq.yt-${youtubeId}&select=*`,
+          {
+            headers: {
+              apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`
+            }
+          }
+        );
+        if (sbRes.ok) {
+          const rows = await sbRes.json();
+          if (Array.isArray(rows) && rows.length > 0 && Array.isArray(rows[0].subtitles) && rows[0].subtitles.length > 0) {
+            const r = rows[0];
+            return NextResponse.json({
+              ok: true,
+              extractionMethod: 'supabase-cache',
+              lesson: {
+                id: r.id,
+                titleZh: r.title_zh,
+                titleTraditional: r.title_trad || r.title_zh,
+                titlePinyin: r.title_pinyin,
+                titleVi: r.title_vi,
+                titleEn: r.title_en,
+                descriptionVi: r.description_vi,
+                descriptionEn: r.description_en,
+                youtubeId: r.youtube_id,
+                videoUrl: r.video_url,
+                thumbnailUrl: r.thumbnail_url,
+                durationSeconds: r.duration_seconds,
+                durationLabel: r.duration_label,
+                hskLevel: r.hsk_level,
+                hskBadge: r.hsk_level,
+                category: r.category,
+                tabSection: r.tab_section,
+                learnersCount: r.learners_count,
+                commentsCount: 0,
+                uploader: r.uploader,
+                createdAgo: r.created_ago,
+                tags: r.tags || [],
+                subtitles: r.subtitles,
+                vocabulary: r.vocabulary || [],
+                quiz: r.quiz || [],
+                mindmap: r.mindmap || {},
+                studyGuide: r.study_guide || {}
+              }
+            });
+          }
+        }
+      } catch {
+        // continue to live extraction
+      }
+    }
     let title = urlOrId;
     let author = 'YouTube Channel';
     let durationSec = 180;
