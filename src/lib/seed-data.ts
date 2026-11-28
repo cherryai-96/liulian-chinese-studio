@@ -1,5 +1,8 @@
-import { VideoLesson } from '@/types/lesson';
+import { HskLevel, SubtitleLine, VideoLesson } from '@/types/lesson';
+import { pinyin } from 'pinyin-pro';
 import { generateReferencePitchFromTones } from './mandarin-Click-scorer';
+import { segmentChineseSentenceToTokens } from './custom-video-builder';
+import realSubtitlesMap from './real-subtitles.json';
 
 export const HSK_LEVELS = ['ALL', 'HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6'] as const;
 
@@ -58,7 +61,7 @@ export const PLAYLISTS_DATA = [
   }
 ];
 
-export const INITIAL_VIDEOS: VideoLesson[] = [
+const RAW_INITIAL_VIDEOS: VideoLesson[] = [
   {
     id: 'ke-zhou-qiu-jian-hsk1',
     titleZh: 'HSK 1–2｜刻舟求剑｜成语故事学中文',
@@ -1283,3 +1286,37 @@ export const INITIAL_VIDEOS: VideoLesson[] = [
     }
   }
 ];
+
+function hydrateRealSubtitles(videos: VideoLesson[]): VideoLesson[] {
+  const map = realSubtitlesMap as Record<
+    string,
+    { startTime: number; endTime: number; hanzi: string; vi: string; en: string }[]
+  >;
+  return videos.map((v) => {
+    const realLines = map[v.id];
+    if (!realLines || realLines.length === 0) return v;
+    const subtitles: SubtitleLine[] = realLines.map((ln, idx) => {
+      const tokens = segmentChineseSentenceToTokens(ln.hanzi, v.hskLevel as HskLevel);
+      const allTones = tokens.flatMap((t) => t.tones);
+      return {
+        id: `${v.id}-real-${idx + 1}`,
+        index: idx + 1,
+        startTime: ln.startTime,
+        endTime: ln.endTime,
+        speaker: idx % 2 === 0 ? 'A' : 'B',
+        speakerName: idx % 2 === 0 ? `${v.uploader} (A)` : 'Khách mời (B)',
+        hanzi: ln.hanzi,
+        traditional: ln.hanzi,
+        pinyin: pinyin(ln.hanzi),
+        vi: ln.vi,
+        en: ln.en,
+        clozeTarget: tokens[Math.min(1, tokens.length - 1)]?.hanzi || tokens[0]?.hanzi || '中文',
+        referencePitch: generateReferencePitchFromTones(allTones, 6),
+        tokens
+      };
+    });
+    return { ...v, subtitles };
+  });
+}
+
+export const INITIAL_VIDEOS: VideoLesson[] = hydrateRealSubtitles(RAW_INITIAL_VIDEOS);

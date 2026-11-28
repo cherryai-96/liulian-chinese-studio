@@ -12,6 +12,146 @@ import { generateReferencePitchFromTones } from '@/lib/mandarin-Click-scorer';
 const execFileAsync = promisify(execFile);
 
 /**
+ * 1. Fetches YouTube captionTracks OR direct audio stream via YouTube Innertube API (ANDROID client),
+ * which works reliably on both Vercel Serverless (no yt-dlp binary needed) and local dev!
+ */
+async function fetchViaYouTubeInnertube(videoId: string): Promise<{
+  title: string;
+  author: string;
+  durationSec: number;
+  captionLines: { startTime: number; endTime: number; text: string }[];
+  audioStreamUrl?: string;
+}> {
+  try {
+    const res = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip'
+      },
+      body: JSON.stringify({
+        context: {
+          client: {
+            clientName: 'ANDROID',
+            clientVersion: '19.09.37',
+            androidSdkVersion: 30,
+            hl: 'zh-CN',
+            gl: 'US'
+          }
+        },
+        videoId
+      })
+    });
+
+    if (!res.ok) {
+      return { title: '', author: '', durationSec: 180, captionLines: [] };
+    }
+
+    const data = await res.json();
+    const details = data?.videoDetails || {};
+    const title = details.title || '';
+    const author = details.author || '';
+    const durationSec = Number(details.lengthSeconds || 180);
+
+    // Check captionTracks first
+    const tracks = data?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+    let captionLines: { startTime: number; endTime: number; text: string }[] = [];
+    if (Array.isArray(tracks) && tracks.length > 0) {
+      const zhTrack =
+        tracks.find((t: { languageCode?: string }) =>
+          String(t.languageCode || '').startsWith('zh')
+        ) || tracks[0];
+      if (zhTrack?.baseUrl) {
+        const trRes = await fetch(`${zhTrack.baseUrl}&fmt=json3`);
+        if (trRes.ok) {
+          const trJson = await trRes.json();
+          captionLines = (trJson?.events || [])
+            .filter((ev: { segs?: unknown[] }) => Array.isArray(ev.segs))
+            .map((ev: { tStartMs?: number; dDurationMs?: number; segs: { utf8?: string }[] }) => {
+              const s = Number(ev.tStartMs || 0) / 1000;
+              const d = Number(ev.dDurationMs || 3500) / 1000;
+              return {
+                startTime: Number(s.toFixed(2)),
+                endTime: Number((s + Math.max(1.5, d)).toFixed(2)),
+                text: ev.segs.map((x) => x.utf8 || '').join('').replace(/\n+/g, ' ').trim()
+              };
+            })
+            .filter((x: { text: string }) => x.text.length > 1 && /[\u4e00-\u9fff]/.test(x.text));
+        }
+      }
+    }
+
+    // Extract direct audio/mp4 or audio/webm stream URL for serverless Whisper ASR
+    const formats = data?.streamingData?.adaptiveFormats || [];
+    const audioFmt = formats
+      .filter((f: { mimeType?: string; url?: string }) =>
+        String(f.mimeType || '').startsWith('audio/') && f.url
+      )
+      .sort(
+        (a: { bitrate?: number }, b: { bitrate?: number }) =>
+          Number(a.bitrate || 999999) - Number(b.bitrate || 999999)
+      )[0];
+
+    return {
+      title,
+      author,
+      durationSec,
+      captionLines,
+      audioStreamUrl: audioFmt?.url
+    };
+  } catch {
+    return { title: '', author: '', durationSec: 180, captionLines: [] };
+  }
+}
+
+/**
+ * Serverless-compatible Whisper ASR directly from YouTube adaptive audio stream URL
+ * (works on Vercel without yt-dlp/ffmpeg binaries).
+ */
+async function transcribeAudioUrlWithWhisper(
+  audioUrl: string,
+  videoId: string,
+  groqKey: string
+): Promise<{ startTime: number; endTime: number; text: string }[]> {
+  if (!groqKey || !audioUrl) return [];
+  try {
+    const audioRes = await fetch(audioUrl, {
+      headers: {
+        'User-Agent': 'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip'
+      }
+    });
+    if (!audioRes.ok) return [];
+    const arrayBuf = await audioRes.arrayBuffer();
+    // Groq limit is 25MB; slice up to 20MB if huge
+    const sliced = arrayBuf.byteLength > 20 * 1024 * 1024 ? arrayBuf.slice(0, 20 * 1024 * 1024) : arrayBuf;
+    const blob = new Blob([sliced], { type: 'audio/mp4' });
+
+    const fd = new FormData();
+    fd.append('file', blob, `${videoId}.m4a`);
+    fd.append('model', 'whisper-large-v3');
+    fd.append('language', 'zh');
+    fd.append('response_format', 'verbose_json');
+
+    const groqRes = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${groqKey}` },
+      body: fd
+    });
+    if (!groqRes.ok) return [];
+    const data = await groqRes.json();
+    return (data?.segments || [])
+      .map((seg: { start: number; end: number; text: string }) => ({
+        startTime: Number(Number(seg.start || 0).toFixed(2)),
+        endTime: Number(Number(seg.end || seg.start + 3).toFixed(2)),
+        text: String(seg.text || '').trim()
+      }))
+      .filter((s: { text: string }) => /[\u4e00-\u9fff]/.test(s.text));
+  } catch {
+    return [];
+  }
+}
+
+/**
  * Downloads audio from an unsubtitled YouTube video using yt-dlp + ffmpeg,
  * compresses to 16kHz mono 32kbps MP3 (< 25MB limit), and runs Groq Whisper-Large-V3
  * to get exact Mandarin timestamps matching the actual spoken audio!
@@ -234,7 +374,7 @@ ${JSON.stringify(rawLines.slice(0, 35))}`
           Authorization: `Bearer ${groqKey}`
         },
         body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
+          model: 'openai/gpt-oss-120b',
           messages: [{ role: 'user', content: promptText }],
           response_format: { type: 'json_object' },
           temperature: 0.2
@@ -256,7 +396,7 @@ ${JSON.stringify(rawLines.slice(0, 35))}`
   if (!geminiKey) return null;
   try {
     const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${geminiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -329,15 +469,38 @@ export async function POST(req: NextRequest) {
       }
 
       if (extractedLines.length === 0) {
-        const ytTrack = await fetchYouTubeTimedTextTracks(youtubeId);
-        if (ytTrack.title) title = ytTrack.title;
-        if (ytTrack.author) author = ytTrack.author;
-        if (ytTrack.durationSec) durationSec = ytTrack.durationSec;
-        if (ytTrack.rawLines.length > 0) {
-          extractedLines = ytTrack.rawLines;
-          extractionMethod = 'youtube-caption-track';
-        } else if (groqKey) {
-          // Video has NO YouTube CC track -> Extract real audio via yt-dlp + ffmpeg & run Groq Whisper-Large-V3!
+        // First try Serverless Innertube API (works on both Vercel & Local without yt-dlp)
+        const innertube = await fetchViaYouTubeInnertube(youtubeId);
+        if (innertube.title) title = innertube.title;
+        if (innertube.author) author = innertube.author;
+        if (innertube.durationSec) durationSec = innertube.durationSec;
+
+        if (innertube.captionLines.length > 0) {
+          extractedLines = innertube.captionLines;
+          extractionMethod = 'youtube-innertube-caption-track';
+        } else {
+          const ytTrack = await fetchYouTubeTimedTextTracks(youtubeId);
+          if (ytTrack.title) title = ytTrack.title;
+          if (ytTrack.author) author = ytTrack.author;
+          if (ytTrack.durationSec) durationSec = ytTrack.durationSec;
+          if (ytTrack.rawLines.length > 0) {
+            extractedLines = ytTrack.rawLines;
+            extractionMethod = 'youtube-caption-track';
+          } else if (groqKey && innertube.audioStreamUrl) {
+            const streamLines = await transcribeAudioUrlWithWhisper(
+              innertube.audioStreamUrl,
+              youtubeId,
+              groqKey
+            );
+            if (streamLines.length > 0) {
+              extractedLines = streamLines;
+              extractionMethod = 'innertube-groq-whisper-asr';
+            }
+          }
+        }
+
+        // Local fallback using yt-dlp + ffmpeg if Innertube stream didn't return lines
+        if (extractedLines.length === 0 && groqKey) {
           const whisperLines = await transcribeYouTubeAudioWithWhisper(youtubeId, groqKey);
           if (whisperLines.length > 0) {
             extractedLines = whisperLines;
