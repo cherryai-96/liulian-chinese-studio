@@ -86,6 +86,8 @@ export default function VideoLearningDetailPage() {
   const [useYoutubeEmbed, setUseYoutubeEmbed] = useState<boolean>(false);
   const [ytSeekTarget, setYtSeekTarget] = useState<number | null>(null);
   const [ytPauseTrigger, setYtPauseTrigger] = useState<number>(0);
+  const [ytPlayTrigger, setYtPlayTrigger] = useState<number>(0);
+  const [mobilePanel, setMobilePanel] = useState<'subtitles' | 'speaking' | 'practice'>('subtitles');
   const [maskBurnedSubtitles, setMaskBurnedSubtitles] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -186,6 +188,16 @@ export default function VideoLearningDetailPage() {
   };
 
   const handleTogglePlay = () => {
+    if (useYoutubeEmbed && lesson.youtubeId) {
+      if (isPlaying) {
+        setYtPauseTrigger((n) => n + 1);
+        setIsPlaying(false);
+      } else {
+        setYtPlayTrigger((n) => n + 1);
+        setIsPlaying(true);
+      }
+      return;
+    }
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
@@ -395,8 +407,8 @@ export default function VideoLearningDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* LEFT 8 COLUMNS */}
           <div className="lg:col-span-8 space-y-4">
-            {/* Video Player Container with Custom Controls */}
-            <div className="rounded-2xl overflow-hidden bg-zinc-950 border border-durian-800/40 shadow-xl relative">
+            {/* Sticky Top Theater on Mobile: Video + Live Karaoke Pinyin + Vietnamese Translation */}
+            <div className="sticky top-14 z-20 lg:static rounded-2xl overflow-hidden bg-zinc-950 border border-durian-800/40 shadow-xl relative">
               <div className="relative aspect-video bg-black flex items-center justify-center">
                 {useYoutubeEmbed && lesson.youtubeId ? (
                   <YouTubeSyncedPlayer
@@ -407,6 +419,7 @@ export default function VideoLearningDetailPage() {
                     onTimeUpdate={syncPlaybackClock}
                     onPlayStateChange={setIsPlaying}
                     pauseTrigger={ytPauseTrigger}
+                    playTrigger={ytPlayTrigger}
                   />
                 ) : (
                   <video
@@ -665,9 +678,9 @@ export default function VideoLearningDetailPage() {
                   </p>
                 )}
 
-                {/* Instant Word Lookup Dictionary Popover Card */}
+                {/* Instant Word Lookup Dictionary Popover / Mobile Bottom Sheet */}
                 {selectedWord && (
-                  <div className="mt-2 p-3.5 rounded-2xl bg-white text-zinc-900 shadow-2xl border-2 border-musang-400 flex flex-wrap items-center justify-between gap-3">
+                  <div className="fixed inset-x-0 bottom-16 z-50 mx-3 sm:mx-0 sm:static sm:mt-2 p-4 sm:p-3.5 rounded-2xl bg-white text-zinc-900 shadow-2xl border-2 border-musang-400 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div>
                         <div className="flex items-center gap-2">
@@ -795,36 +808,74 @@ export default function VideoLearningDetailPage() {
               </div>
             )}
 
+            {/* Mobile-Only 3-Tab Switcher (1. Phụ đề | 2. Luyện nói & AI | 3. Nghe & Bài tập) */}
+            <div className="lg:hidden grid grid-cols-3 gap-1.5 bg-white dark:bg-zinc-900 p-1.5 rounded-2xl border border-durian-200 dark:border-zinc-800 shadow-sm">
+              <button
+                onClick={() => setMobilePanel('subtitles')}
+                className={`py-2 px-2 rounded-xl text-xs font-extrabold transition ${
+                  mobilePanel === 'subtitles'
+                    ? 'bg-durian-600 text-white shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-300'
+                }`}
+              >
+                1. Phụ đề ({lesson.subtitles.length})
+              </button>
+              <button
+                onClick={() => setMobilePanel('speaking')}
+                className={`py-2 px-2 rounded-xl text-xs font-extrabold transition ${
+                  mobilePanel === 'speaking'
+                    ? 'bg-durian-600 text-white shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-300'
+                }`}
+              >
+                2. Luyện nói
+              </button>
+              <button
+                onClick={() => setMobilePanel('practice')}
+                className={`py-2 px-2 rounded-xl text-xs font-extrabold transition ${
+                  mobilePanel === 'practice'
+                    ? 'bg-durian-600 text-white shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-300'
+                }`}
+              >
+                3. Bài tập
+              </button>
+            </div>
+
             {/* ACTIVE LEARNING ENGINE PANEL BASED ON TOP TAB */}
-            {(modeTab === 'shadowing' ||
-              modeTab === 'pronunciation' ||
-              modeTab === 'roleplay') && (
-              <ShadowingScorerPanel
-                videoId={lesson.id}
-                activeLine={activeLine}
-                mode={modeTab}
-                onPauseVideo={handlePauseVideo}
-                onReplaySentence={() => handleSeekToLine(activeLine.index, true)}
-                onNextSentence={() => {
-                  const next =
-                    activeLine.index < lesson.subtitles.length
-                      ? activeLine.index + 1
-                      : 1;
-                  handleSeekToLine(next, true);
-                }}
-              />
-            )}
+            <div className={mobilePanel === 'subtitles' ? 'hidden lg:block' : 'block'}>
+              {(modeTab === 'shadowing' ||
+                modeTab === 'pronunciation' ||
+                modeTab === 'roleplay') && (
+                <div className={mobilePanel === 'speaking' || mobilePanel === 'subtitles' ? 'block' : 'hidden lg:block'}>
+                  <ShadowingScorerPanel
+                    videoId={lesson.id}
+                    activeLine={activeLine}
+                    mode={modeTab}
+                    onPauseVideo={handlePauseVideo}
+                    onReplaySentence={() => handleSeekToLine(activeLine.index, true)}
+                    onNextSentence={() => {
+                      const next =
+                        activeLine.index < lesson.subtitles.length
+                          ? activeLine.index + 1
+                          : 1;
+                      handleSeekToLine(next, true);
+                    }}
+                  />
+                </div>
+              )}
 
-            {modeTab === 'listening' && (
-              <ListeningPracticePanel
-                subtitles={lesson.subtitles}
-                activeLine={activeLine}
-                onSelectLineIndex={(idx) => handleSeekToLine(idx, true)}
-                onReplaySentence={() => handleSeekToLine(activeLine.index, true)}
-              />
-            )}
+              {modeTab === 'listening' && (
+                <ListeningPracticePanel
+                  subtitles={lesson.subtitles}
+                  activeLine={activeLine}
+                  onSelectLineIndex={(idx) => handleSeekToLine(idx, true)}
+                  onReplaySentence={() => handleSeekToLine(activeLine.index, true)}
+                />
+              )}
 
-            {modeTab === 'exercises' && <ExercisesHubPanel lesson={lesson} />}
+              {modeTab === 'exercises' && <ExercisesHubPanel lesson={lesson} />}
+            </div>
 
             {/* Bottom Community Comments, Personal Notes & Share Section */}
             <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-durian-200 dark:border-zinc-800 p-4 sm:p-5 shadow-sm space-y-4">
@@ -933,7 +984,11 @@ export default function VideoLearningDetailPage() {
           </div>
 
           {/* RIGHT 4 COLUMNS: Interactive Transcript / Subtitle Sidebar with A-B Loop & Per-Line Score Badges */}
-          <aside className="lg:col-span-4 rounded-2xl bg-white dark:bg-zinc-900 border border-durian-200 dark:border-zinc-800 shadow-sm overflow-hidden lg:sticky lg:top-20 flex flex-col max-h-[55vh] lg:max-h-[calc(100vh-6rem)]">
+          <aside
+            className={`${
+              mobilePanel === 'subtitles' ? 'flex' : 'hidden lg:flex'
+            } lg:col-span-4 rounded-2xl bg-white dark:bg-zinc-900 border border-durian-200 dark:border-zinc-800 shadow-sm overflow-hidden lg:sticky lg:top-20 flex-col max-h-[55vh] lg:max-h-[calc(100vh-6rem)]`}
+          >
             {/* Transcript Header */}
             <div className="p-4 bg-durian-900 text-white space-y-3">
               <div className="flex items-center justify-between">
@@ -1106,6 +1161,47 @@ export default function VideoLearningDetailPage() {
             </div>
           </aside>
         </div>
+      </div>
+
+      {/* Mobile Thumb-Zone Study Action Bar (Fixed Bottom on Phone) */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-t border-durian-200 dark:border-zinc-800 px-3 py-2 flex items-center justify-between gap-2 shadow-lg">
+        <button
+          onClick={() => handleSeekToLine(activeLine.index, true)}
+          className="flex items-center gap-1 px-3 py-2 rounded-xl bg-durian-50 dark:bg-zinc-800 text-durian-800 dark:text-durian-200 text-xs font-extrabold"
+        >
+          <Repeat className="w-4 h-4" />
+          <span>Nghe lại</span>
+        </button>
+
+        <button
+          onClick={handleTogglePlay}
+          className="p-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-700 text-white"
+          aria-label="Play or pause inline"
+        >
+          {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
+        </button>
+
+        <button
+          onClick={() => {
+            setModeTab('shadowing');
+            setMobilePanel('speaking');
+          }}
+          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-durian-600 text-white text-xs font-extrabold shadow-md"
+        >
+          <Mic className="w-4 h-4" />
+          <span>Shadowing</span>
+        </button>
+
+        <button
+          onClick={() => {
+            const next = activeLine.index < lesson.subtitles.length ? activeLine.index + 1 : 1;
+            handleSeekToLine(next, true);
+          }}
+          className="flex items-center gap-1 px-3 py-2 rounded-xl bg-musang-300 text-durian-950 text-xs font-extrabold"
+        >
+          <span>Tiếp</span>
+          <ChevronRight className="w-4 h-4" />
+        </button>
       </div>
     </AppShell>
   );

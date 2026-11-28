@@ -37,6 +37,7 @@ interface AppShellProps {
 
 export function AppShell({ children, searchQuery = '', onSearchChange }: AppShellProps) {
   const pathname = usePathname();
+  const isStudyDetailPage = pathname?.startsWith('/videos/start/');
   const {
     uiLang,
     setUiLang,
@@ -429,11 +430,12 @@ export function AppShell({ children, searchQuery = '', onSearchChange }: AppShel
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 pb-20 md:pb-0">{children}</main>
+        <main className={`flex-1 ${isStudyDetailPage ? 'pb-20 md:pb-0' : 'pb-20 md:pb-0'}`}>{children}</main>
       </div>
 
-      {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-t border-durian-200 dark:border-zinc-800 px-2 py-1.5 flex items-center justify-around">
+      {/* Mobile Bottom Navigation Bar (hidden on /videos/start/[id] so Thumb Study Bar takes over) */}
+      {!isStudyDetailPage && (
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-t border-durian-200 dark:border-zinc-800 px-2 py-1.5 flex items-center justify-around">
         {[
           { href: '/videos/dashboard', icon: Home, label: 'Tổng quan' },
           { href: '/videos', icon: Video, label: 'Kho Video' },
@@ -458,7 +460,8 @@ export function AppShell({ children, searchQuery = '', onSearchChange }: AppShel
             </Link>
           );
         })}
-      </nav>
+        </nav>
+      )}
 
       {/* Mobile Slide-Out Drawer */}
       {mobileMenuOpen && (

@@ -10,6 +10,7 @@ interface YouTubeSyncedPlayerProps {
   onTimeUpdate: (currentSec: number) => void;
   onPlayStateChange: (playing: boolean) => void;
   pauseTrigger: number;
+  playTrigger?: number;
 }
 
 declare global {
@@ -27,7 +28,8 @@ export function YouTubeSyncedPlayer({
   isMuted,
   onTimeUpdate,
   onPlayStateChange,
-  pauseTrigger
+  pauseTrigger,
+  playTrigger = 0
 }: YouTubeSyncedPlayerProps) {
   const containerId = `yt-player-${youtubeId}`;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -61,9 +63,12 @@ export function YouTubeSyncedPlayer({
           controls: 1,
           rel: 0,
           modestbranding: 1,
-          cc_load_policy: 0, // Hide burned/YouTube CC overlay so learner uses our segmented Pinyin bar below!
+          cc_load_policy: 0,
           iv_load_policy: 3,
-          playsinline: 1
+          playsinline: 1,
+          fs: 0, // Prevent iOS Safari native fullscreen from covering live karaoke subtitles
+          enablejsapi: 1,
+          origin: typeof window !== 'undefined' ? window.location.origin : undefined
         },
         events: {
           onReady: () => {
@@ -153,6 +158,12 @@ export function YouTubeSyncedPlayer({
       playerRef.current.pauseVideo?.();
     }
   }, [pauseTrigger]);
+
+  useEffect(() => {
+    if (playTrigger > 0 && playerRef.current) {
+      playerRef.current.playVideo?.();
+    }
+  }, [playTrigger]);
 
   return (
     <div className="w-full h-full aspect-video bg-black">
