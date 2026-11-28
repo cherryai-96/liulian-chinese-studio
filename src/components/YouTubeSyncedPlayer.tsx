@@ -33,6 +33,13 @@ export function YouTubeSyncedPlayer({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const playerRef = useRef<any>(null);
   const pollRef = useRef<NodeJS.Timeout | null>(null);
+  const onTimeUpdateRef = useRef(onTimeUpdate);
+  const onPlayStateChangeRef = useRef(onPlayStateChange);
+
+  useEffect(() => {
+    onTimeUpdateRef.current = onTimeUpdate;
+    onPlayStateChangeRef.current = onPlayStateChange;
+  }, [onTimeUpdate, onPlayStateChange]);
 
   useEffect(() => {
     let isMounted = true;
@@ -67,7 +74,7 @@ export function YouTubeSyncedPlayer({
                 typeof playerRef.current.getCurrentTime === 'function'
               ) {
                 const t = Number(playerRef.current.getCurrentTime() || 0);
-                onTimeUpdate(t);
+                onTimeUpdateRef.current(t);
               }
             }, 120);
           },
@@ -75,7 +82,7 @@ export function YouTubeSyncedPlayer({
           onStateChange: (ev: any) => {
             if (!isMounted) return;
             // YT.PlayerState.PLAYING === 1
-            onPlayStateChange(ev.data === 1);
+            onPlayStateChangeRef.current(ev.data === 1);
           }
         }
       });
