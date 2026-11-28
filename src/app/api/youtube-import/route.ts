@@ -449,6 +449,16 @@ ${JSON.stringify(rawLines.slice(0, 35))}`
   }
 }
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, x-gemini-key, x-groq-key'
+};
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -614,7 +624,7 @@ export async function POST(req: NextRequest) {
           error:
             'Video YouTube này không có sẵn phụ đề CC và YouTube đang chặn tải luồng âm thanh từ máy chủ đám mây Vercel. Vui lòng: (1) Tải file .mp4/.mp3 lên tab "Tải file" để AI Whisper nghe trực tiếp 100%, hoặc (2) Dán lời thoại chữ Hán vào ô bên dưới, hoặc (3) Chạy bản Local (http://localhost:3005) có yt-dlp.'
         },
-        { status: 422 }
+        { status: 422, headers: CORS_HEADERS }
       );
     }
     }
@@ -958,11 +968,14 @@ export async function POST(req: NextRequest) {
       }
     };
 
-    return NextResponse.json({
-      ok: true,
-      extractionMethod,
-      lesson
-    });
+    return NextResponse.json(
+      {
+        ok: true,
+        extractionMethod,
+        lesson
+      },
+      { headers: CORS_HEADERS }
+    );
   } catch (err) {
     return NextResponse.json(
       {

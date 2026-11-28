@@ -80,6 +80,40 @@ export default function VideosDirectoryPage() {
         return;
       }
 
+      // If Vercel cloud IP was blocked by YouTube, try local yt-dlp worker bridge at localhost:3005 automatically!
+      if (typeof window !== 'undefined' && !window.location.hostname.includes('localhost')) {
+        try {
+          setImportStatusMsg(
+            uiLang === 'vi'
+              ? 'YouTube chặn IP đám mây — đang tự động kết nối Worker yt-dlp tại localhost:3005 để bóc tách âm thanh thật...'
+              : 'Trying local yt-dlp worker bridge at localhost:3005...'
+          );
+          const localRes = await fetch('http://localhost:3005/api/youtube-import', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(geminiKey ? { 'x-gemini-key': geminiKey } : {})
+            },
+            body: JSON.stringify({
+              url: importUrl.trim() || '榴莲中文自选视频',
+              hskLevel: importHsk,
+              category: selectedCategory === 'All' ? 'Beginner' : selectedCategory,
+              rawTranscriptZh: importTranscript
+            })
+          });
+          const localData = await localRes.json();
+          if (localData?.ok && localData.lesson) {
+            await addCustomVideo(localData.lesson);
+            setImportUrl('');
+            setImportTranscript('');
+            router.push(`/videos/start/${localData.lesson.id}`);
+            return;
+          }
+        } catch {
+          // localhost:3005 not running, show helpful message below
+        }
+      }
+
       if (data?.error) {
         setImportStatusMsg(data.error);
         return;
