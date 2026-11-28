@@ -79,23 +79,21 @@ export default function VideosDirectoryPage() {
         router.push(`/videos/start/${data.lesson.id}`);
         return;
       }
+
+      if (data?.error) {
+        setImportStatusMsg(data.error);
+        return;
+      }
     } catch {
-      // Fallback to client builder if offline
+      setImportStatusMsg(
+        uiLang === 'vi'
+          ? 'Không thể kết nối máy chủ bóc tách video. Vui lòng thử lại hoặc tải file .mp4/.mp3.'
+          : 'Failed to extract video subtitles. Please try again or upload an .mp4/.mp3 file.'
+      );
+      return;
     } finally {
       setIsImporting(false);
     }
-
-    const lesson = buildCustomVideoLesson({
-      urlOrTitle: importUrl.trim() || '榴莲中文自选视频',
-      customTitle: importUrl.startsWith('http') ? undefined : importUrl.trim(),
-      hskLevel: importHsk,
-      category: selectedCategory === 'All' ? 'Beginner' : selectedCategory,
-      rawTranscriptZh: importTranscript
-    });
-    await addCustomVideo(lesson);
-    setImportUrl('');
-    setImportTranscript('');
-    router.push(`/videos/start/${lesson.id}`);
   };
 
   const handleUploadMediaFileForAsr = async (e: React.ChangeEvent<HTMLInputElement>) => {

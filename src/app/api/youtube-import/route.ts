@@ -11,8 +11,37 @@ import { generateReferencePitchFromTones } from '@/lib/mandarin-Click-scorer';
 
 const execFileAsync = promisify(execFile);
 
+const WHISPER_HALLUCINATION_FILTER = ['请不吝点赞', '优优独播剧场', 'YoYo Television', '作词作曲', '字幕志愿者'];
+
+function isRealMandarinSpeech(text: string): boolean {
+  if (!/[\u4e00-\u9fff]/.test(text)) return false;
+  return !WHISPER_HALLUCINATION_FILTER.some((b) => text.includes(b));
+}
+
 /**
- * 1. Fetches YouTube captionTracks OR direct audio stream via YouTube Innertube API (ANDROID client),
+ * Fallback 1B: Fetch audio stream via Piped public API (works from Vercel when YouTube blocks direct AWS IPs).
+ */
+async function fetchPipedAudioUrl(videoId: string): Promise<string | undefined> {
+  const pipedHosts = ['https://pipedapi.kavin.rocks', 'https://pipedapi.adminforge.de'];
+  for (const host of pipedHosts) {
+    try {
+      const res = await fetch(`${host}/streams/${videoId}`, { signal: AbortSignal.timeout(5000) });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const streams = data?.audioStreams || [];
+      const best = streams
+        .filter((s: { url?: string }) => Boolean(s.url))
+        .sort((a: { bitrate?: number }, b: { bitrate?: number }) => Number(a.bitrate || 999999) - Number(b.bitrate || 999999))[0];
+      if (best?.url) return best.url;
+    } catch {
+      // try next host
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Fetches YouTube captionTracks OR direct audio stream via YouTube Innertube API (ANDROID client),
  * which works reliably on both Vercel Serverless (no yt-dlp binary needed) and local dev!
  */
 async function fetchViaYouTubeInnertube(videoId: string): Promise<{
@@ -219,7 +248,7 @@ async function transcribeYouTubeAudioWithWhisper(
         endTime: Number(Number(seg.end || seg.start + 3).toFixed(2)),
         text: String(seg.text || '').trim()
       }))
-      .filter((s: { text: string }) => /[\u4e00-\u9fff]/.test(s.text));
+      .filter((s: { text: string }) => isRealMandarinSpeech(s.text));
   } catch (err) {
     console.error('YouTube Whisper ASR error:', err);
     return [];
@@ -499,7 +528,19 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        // Local fallback using yt-dlp + ffmpeg if Innertube stream didn't return lines
+        // Piped public audio fallback (useful on Vercel when YouTube blocks AWS IP Innertube)
+        if (extractedLines.length === 0 && groqKey) {
+          const pipedAudio = await fetchPipedAudioUrl(youtubeId);
+          if (pipedAudio) {
+            const pipedLines = await transcribeAudioUrlWithWhisper(pipedAudio, youtubeId, groqKey);
+            if (pipedLines.length > 0) {
+              extractedLines = pipedLines;
+              extractionMethod = 'piped-groq-whisper-asr';
+            }
+          }
+        }
+
+        // Local fallback using yt-dlp + ffmpeg if Innertube & Piped didn't return lines
         if (extractedLines.length === 0 && groqKey) {
           const whisperLines = await transcribeYouTubeAudioWithWhisper(youtubeId, groqKey);
           if (whisperLines.length > 0) {
@@ -508,6 +549,18 @@ export async function POST(req: NextRequest) {
           }
         }
       }
+
+    // NEVER hallucinate fake subtitles when real YouTube captions/audio could not be extracted!
+    if (extractedLines.length === 0) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            'Video YouTube này không có sẵn phụ đề CC và YouTube đang chặn tải luồng âm thanh từ máy chủ đám mây Vercel. Vui lòng: (1) Tải file .mp4/.mp3 lên tab "Tải file" để AI Whisper nghe trực tiếp 100%, hoặc (2) Dán lời thoại chữ Hán vào ô bên dưới, hoặc (3) Chạy bản Local (http://localhost:3005) có yt-dlp.'
+        },
+        { status: 422 }
+      );
+    }
     }
 
     // Step 3: Batch-translate ALL extracted Whisper/YouTube lines in parallel chunks of 30 lines
